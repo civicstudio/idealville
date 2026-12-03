@@ -6,13 +6,6 @@
     "did:web:modularcity.org#key-1"
   ],
   "id": "did:web:modularcity.org",
-  "service": [
-    {
-      "id": "did:web:modularcity.org#status",
-      "serviceEndpoint": "https://modularcity.org/credentials/status/2021",
-      "type": "StatusList2021Service"
-    }
-  ],
   "verificationMethod": [
     {
       "controller": "did:web:modularcity.org",

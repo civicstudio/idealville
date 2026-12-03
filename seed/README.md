@@ -28,6 +28,8 @@ collections intentionally contain more:
   documents (30 of each child type).
 - 10 weekly meetings in 2025, each with an agenda referencing 7–12 items
   (91 agenda items total).
+- 1 board and 3 commissions, each with at least 5 positions; all 10 meetings
+  reference one of these public bodies.
 - 10 credentials, each embedding 3 evidence records.
 - Every agenda item contains 3 attachment URLs.
 
@@ -51,6 +53,9 @@ database IDs during import rather than treating fixture IDs as database keys.
 
 ## Jurisdictional adapter
 
+Import `public_bodies` into `Jurisdictional.Civic.Body`, resolving
+`agency_external_id` and `jurisdiction_id` to local database IDs. Import each
+nested position into `Jurisdictional.Civic.Position` after its body exists.
 Import `meetings` into `Jurisdictional.Civic.Meeting`, resolving
 `body_external_id` to `body_id`. Import `agenda_items` into
 `Jurisdictional.Civic.AgendaItem`, resolving the fixture meeting ID. The current
