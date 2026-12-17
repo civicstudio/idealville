@@ -16,7 +16,7 @@
 //   split at the largest power of two below n.
 //
 // Usage, from the repository root:
-//   node scripts/ledger_example.mjs          write the credential and _data/ledger.json
+//   node scripts/ledger_example.mjs          write the credential and _data/city/ledger.json
 //   node scripts/ledger_example.mjs --check  fail if either file is stale or a proof fails
 
 import { createHash } from "node:crypto";
@@ -24,7 +24,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const MINUTES = "ledger/examples/2025-01-14-city-council-minutes.txt";
 const CREDENTIAL = "ledger/examples/2025-01-14-city-council-minutes.credential.json";
-const DATA = "_data/ledger.json";
+const DATA = "_data/city/ledger.json";
 const DAY = "2025-01-28";
 
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest();
@@ -75,8 +75,8 @@ const credential = {
   fictional: true,
   note: "Fictional example in the shape Public Registry anchors. Unsigned: it has no proof block and was never anchored on chain.",
   issuer: {
-    id: "did:web:modularcity.org",
-    name: "City Clerk, Modular City"
+    id: "did:web:idealville.org",
+    name: "City Clerk, Idealville"
   },
   issuanceDate: "2025-01-28T18:00:00Z",
   credentialSubject: {
@@ -85,7 +85,7 @@ const credential = {
     filename: "2025-01-14-city-council-minutes.txt",
     contentType: "text/plain; charset=utf-8",
     sha256: minutesSha,
-    record: "MC-MTG-2025-0001"
+    record: "IV-MTG-2025-0001"
   }
 };
 const credentialText = JSON.stringify(credential, null, 2) + "\n";
@@ -95,9 +95,9 @@ const credentialLeaf = hex(sha256(Buffer.from(credentialText, "utf8")));
 // a short label, so anyone can regenerate them; they stand in for anchors
 // whose documents are not published here.
 const neighbours = [
-  "Modular City fictional record: business license BL-2025-0007 issued",
-  "Modular City fictional record: building permit BP-2025-0013 finaled",
-  "Modular City fictional record: grant MCG-2025-0002 disbursement 1"
+  "Idealville fictional record: business license BL-2025-0007 issued",
+  "Idealville fictional record: building permit BP-2025-0013 finaled",
+  "Idealville fictional record: grant IVG-2025-0002 disbursement 1"
 ].map((label) => ({ label, hash: hex(sha256(Buffer.from(label, "utf8"))) }));
 
 const leaves = [
@@ -120,7 +120,7 @@ const data = {
   anchored_on_chain: false,
   artifact: {
     title: "Adopted minutes, City Council regular meeting, January 14, 2025",
-    record: "MC-MTG-2025-0001",
+    record: "IV-MTG-2025-0001",
     url: "/" + MINUTES,
     sha256: minutesSha
   },

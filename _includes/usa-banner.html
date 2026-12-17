@@ -1,3 +1,67 @@
+{% if site.sample_city %}
+<!-- Sample city notice: shown on every page in place of the "official website" banner -->
+<section
+  id="sample-city-notice"
+  class="border-b border-accent-300 bg-accent-100"
+  aria-label="Sample city notice"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm text-gray-900">
+      <span class="rounded bg-gray-900 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+        Sample city
+      </span>
+      <p>
+        <strong>{{ site.title }} is a sample city, not a real government.</strong>
+        {{ site.sample_city.operator }} runs it to show its products working.
+      </p>
+      <button
+        type="button"
+        class="ml-auto font-semibold text-primary-900 underline hover:text-primary-950 focus:outline-none focus:ring-2 focus:ring-primary-700 focus:ring-offset-1"
+        aria-expanded="false"
+        aria-controls="banner-info"
+        onclick="document.getElementById('banner-info').classList.toggle('hidden'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')"
+      >
+        What this means
+      </button>
+    </div>
+    <div
+      id="banner-info"
+      class="hidden pb-4 text-sm"
+    >
+      <div class="grid gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="font-semibold text-gray-900">
+            The details are invented
+          </p>
+          <p class="text-gray-900">
+            The officials, phone numbers, street addresses and email addresses on this site belong to no real person or office.
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-gray-900">
+            Nothing reaches a city government
+          </p>
+          <p class="text-gray-900">
+            Requests and feedback sent from this site are part of the demonstration.
+            For a real need, contact your own city.
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-gray-900">
+            Who runs it
+          </p>
+          <p class="text-gray-900">
+            <a
+              href="{{ site.sample_city.operator_url }}"
+              class="font-semibold text-primary-900 underline hover:text-primary-950"
+            >{{ site.sample_city.operator }}</a> runs {{ site.title }} so that anyone can see a whole city website and its services at work.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% else %}
 <!-- USWDS-inspired site banner -->
 <section
   class="bg-gray-100 border-b border-gray-200"
@@ -10,7 +74,7 @@
         alt="U.S. flag"
         class="h-3 w-4"
       >
-      <span>An official website of the Modular City</span>
+      <span>An official website of {{ site.title }}</span>
       <button
         type="button"
         class="ml-auto text-primary-700 underline hover:text-primary-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
@@ -102,3 +166,4 @@
     </div>
   </div>
 </section>
+{% endif %}

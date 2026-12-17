@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Modular City"
+title: "Home"
 ---
 
 <main class="bg-white">
@@ -20,13 +20,18 @@ title: "Modular City"
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <span class="inline-flex items-center rounded-full bg-primary-50 px-4 py-1 text-sm font-medium text-primary-700 ring-1 ring-inset ring-primary-600/20">
-            Model Civic Website
+            {% if site.sample_city %}Sample city{% else %}Model Civic Website{% endif %}
           </span>
           <h1 class="mt-6 text-balance text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-            Modular City
+            {{ site.title }}
           </h1>
           <p class="mt-6 text-pretty text-lg text-gray-700 sm:text-xl/8">
-            A model municipal website demonstrating best practices for civic web presence, open data, and transparent government.
+            {% if site.sample_city %}
+            Welcome to {{ site.title }}, a sample city.
+            Find a service, follow a public meeting, or look through the open data, the way a resident would.
+            {% else %}
+            {{ site.description }}
+            {% endif %}
           </p>
           <div class="mt-10 flex items-center justify-center gap-x-6">
             <a
@@ -264,6 +269,34 @@ title: "Modular City"
   <!-- CTA section -->
   <div class="bg-primary-700">
     <div class="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:flex lg:items-center lg:justify-between lg:px-8">
+      {% if site.sample_city %}
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          {{ site.title }} is a sample city
+        </h2>
+        <p class="mt-2 text-lg text-primary-100">
+          {{ site.sample_city.operator }} runs it so you can see a whole city website and its services at work.
+          Your city can run the same way.
+        </p>
+      </div>
+      <div class="mt-8 flex gap-x-4 lg:mt-0 lg:shrink-0">
+        <a
+          href="{{ site.sample_city.operator_url }}"
+          class="inline-flex items-center rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-primary-700 shadow-sm hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Meet {{ site.sample_city.operator }}
+        </a>
+        {% if site.built_with %}
+        <a
+          href="{{ site.built_with.url }}"
+          class="inline-flex items-center rounded-md bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-primary-500 hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+          data-product-credit
+        >
+          Built with {{ site.built_with.name }}
+        </a>
+        {% endif %}
+      </div>
+      {% else %}
       <div>
         <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
           A reference implementation
@@ -286,6 +319,7 @@ title: "Modular City"
           Learn about civic.bot
         </a>
       </div>
+      {% endif %}
     </div>
   </div>
 </main>

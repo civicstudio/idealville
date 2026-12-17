@@ -5,15 +5,15 @@ layout: null
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{{ site.title | xml_escape }}</title>
-    <description>Official news and announcements from Modular City</description>
+    <description>Official news and announcements from {{ site.title }}</description>
     <link>{{ site.url }}{{ site.baseurl }}/</link>
     <atom:link href="{{ site.url }}{{ site.baseurl }}/feed.xml" rel="self" type="application/rss+xml"/>
     <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
     <generator>Jekyll v{{ jekyll.version }}</generator>
     <language>en-us</language>
-    <managingEditor>info@modularcity.org (Modular City)</managingEditor>
-    <webMaster>info@modularcity.org (Modular City)</webMaster>
+    <managingEditor>{{ site.data.civic.jurisdiction.contact.email }} ({{ site.title }})</managingEditor>
+    <webMaster>{{ site.data.civic.jurisdiction.contact.email }} ({{ site.title }})</webMaster>
     <ttl>60</ttl>
     <image>
       <url>{{ site.url }}{{ site.baseurl }}/assets/img/mark.svg</url>
@@ -28,7 +28,7 @@ layout: null
       <link>{{ site.url }}{{ site.baseurl }}{{ post.url }}</link>
       <guid isPermaLink="true">{{ site.url }}{{ site.baseurl }}{{ post.url }}</guid>
       {% if post.author %}
-      <author>info@modularcity.org ({{ post.author }})</author>
+      <author>{{ site.data.civic.jurisdiction.contact.email }} ({{ post.author }})</author>
       {% endif %}
       {% if post.categories %}
       {% for category in post.categories %}

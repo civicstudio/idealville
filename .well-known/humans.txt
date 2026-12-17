@@ -2,9 +2,9 @@
 permalink: /.well-known/humans.txt
 ---
 /* TEAM */
-Site: Modular City
-URL: https://modularcity.org
-Description: A model civic website demonstrating best practices
+Site: {{ site.title }}
+URL: {{ site.url }}
+Description: {{ site.description }}
 
 /* THANKS */
 USWDS - U.S. Web Design System for inspiration

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "idealville-city-clerk",
+    "slug": "city-clerk",
+    "name": "City Clerk",
+    "type": "department",
+    "description": "Official records, elections, and licensing",
+    "phone": "(555) 555-0101",
+    "email": "clerk@idealville.org",
+    "address": {
+      "street": "100 Main Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-public-works",
+    "slug": "public-works",
+    "name": "Public Works",
+    "type": "department",
+    "description": "Roads, water, and utilities",
+    "phone": "(555) 555-0102",
+    "email": "publicworks@idealville.org",
+    "address": {
+      "street": "200 Infrastructure Way",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "7:00 AM - 4:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-parks-recreation",
+    "slug": "parks-recreation",
+    "name": "Parks & Recreation",
+    "type": "department",
+    "description": "Parks, programs, and facilities",
+    "phone": "(555) 555-0103",
+    "email": "parks@idealville.org",
+    "address": {
+      "street": "50 Recreation Lane",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 6:00 PM",
+      "saturday": "9:00 AM - 3:00 PM",
+      "sunday": null
+    },
+    "facilities": [
+      "Central Park",
+      "Riverside Park",
+      "Recreation Lane Athletic Fields",
+      "Idealville Community Center",
+      "Maple Neighborhood Park"
+    ],
+    "touchpoints": {
+      "feedback_form": {
+        "kind": "park",
+        "id": null
+      }
+    }
+  },
+  {
+    "id": "idealville-police",
+    "slug": "police",
+    "name": "Police Department",
+    "type": "department",
+    "description": "Public safety and law enforcement",
+    "phone": "(555) 555-0104",
+    "email": "police@idealville.org",
+    "address": {
+      "street": "300 Safety Boulevard",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "24 hours",
+      "saturday": "24 hours",
+      "sunday": "24 hours"
+    }
+  },
+  {
+    "id": "idealville-fire",
+    "slug": "fire",
+    "name": "Fire Department",
+    "type": "department",
+    "description": "Fire, EMS, and prevention services",
+    "phone": "(555) 555-0105",
+    "email": "fire@idealville.org",
+    "address": {
+      "street": "400 Emergency Drive",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "24 hours",
+      "saturday": "24 hours",
+      "sunday": "24 hours"
+    }
+  },
+  {
+    "id": "idealville-planning",
+    "slug": "planning",
+    "name": "Planning & Zoning",
+    "type": "department",
+    "description": "Permits, land use, and inspections",
+    "phone": "(555) 555-0106",
+    "email": "planning@idealville.org",
+    "address": {
+      "street": "100 Main Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-finance",
+    "slug": "finance",
+    "name": "Finance Department",
+    "type": "department",
+    "description": "Budget, taxes, and procurement",
+    "phone": "(555) 555-0107",
+    "email": "finance@idealville.org",
+    "address": {
+      "street": "100 Main Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  }
+]

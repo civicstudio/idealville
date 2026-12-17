@@ -314,9 +314,9 @@ layout: default
 
     <!-- Feedback (Touchpoints) -->
     {% if page.touchpoints.feedback_form.kind == "park" %}
-    {% assign feedback_email = dept.email | default: site.data.civic.jurisdiction.contact_email | default: 'feedback@modularcity.org' %}
+    {% assign feedback_email = dept.email | default: site.data.civic.jurisdiction.contact.email %}
     {% else %}
-    {% assign feedback_email = site.data.civic.jurisdiction.contact_email | default: 'feedback@modularcity.org' %}
+    {% assign feedback_email = site.data.civic.jurisdiction.contact.email %}
     {% endif %}
     {% include touchpoints_feedback.html
       form=page.touchpoints.feedback_form
@@ -326,18 +326,20 @@ layout: default
     %}
 
     <!-- Data source -->
+    {% if site.github_repo and site.github_repo != "" %}
     <footer class="mt-12 pt-6 border-t border-gray-200 text-center">
       <p class="text-sm text-gray-700">
         Data source:
         <a
-          href="https://github.com/civicstudio/modular-city/blob/main/_data/services.json"
+          href="{{ site.github_repo }}/blob/main/{{ site.data_dir }}/services.json"
           class="text-primary-800 hover:text-primary-500"
           target="_blank"
           rel="noopener"
         >
-          services.json
+          {{ site.data_dir }}/services.json
         </a>
       </p>
     </footer>
+    {% endif %}
   </div>
 </main>

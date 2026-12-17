@@ -96,7 +96,7 @@
 
     var selectedOption = requestType.options[requestType.selectedIndex];
     var request = {
-      id: "MC311-DEMO-" + String(Date.now()).slice(-6),
+      id: "311-DEMO-" + String(Date.now()).slice(-6),
       service_code: requestType.value,
       service_name: selectedOption.textContent,
       department: selectedOption.dataset.department || "City staff",

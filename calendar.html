@@ -11,7 +11,7 @@ title: "Calendar"
         <p class="mt-2 text-lg text-gray-700">Public meetings, community events, and important deadlines.</p>
       </div>
       <div class="mt-4 flex md:ml-4 md:mt-0">
-        <a href="/calendar.ics" download="modular-city-calendar.ics" class="inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">Export Calendar (.ics)</a>
+        <a href="/calendar.ics" download="{{ site.title | slugify }}-calendar.ics" class="inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">Export Calendar (.ics)</a>
       </div>
     </div>
 
@@ -34,11 +34,18 @@ title: "Calendar"
       {% include ui/calendar-list.html %}
     </div>
 
+    {% if site.github_repo and site.github_repo != "" %}
     <div class="mt-12 text-center">
       <p class="text-sm text-gray-700">
         Data source:
-        <a href="https://github.com/civicstudio/modular-city/blob/main/_data/calendar.json" class="font-semibold text-primary-800 underline underline-offset-4 hover:text-primary-600" target="_blank" rel="noopener">_data/calendar.json</a>
+        <a
+          href="{{ site.github_repo }}/blob/main/{{ site.data_dir }}/calendar.json"
+          class="font-semibold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+          target="_blank"
+          rel="noopener"
+        >{{ site.data_dir }}/calendar.json</a>
       </p>
     </div>
+    {% endif %}
   </div>
 </main>

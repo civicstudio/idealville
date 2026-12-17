@@ -81,7 +81,7 @@ title: "Services"
           <p class="mt-4 text-xs text-gray-700">
             Provided by:
             <a
-              href="/departments/{{ agency.id | remove: 'modular-city-' }}"
+              href="/departments/{{ agency.id | remove_first: site.data.civic.jurisdiction.id | remove_first: '-' }}"
               class="text-primary-800 underline underline-offset-2 hover:text-primary-500"
             >
               {{ agency.name }}

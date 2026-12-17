@@ -10,14 +10,19 @@
           <img
             class="h-10 w-auto brightness-0 invert"
             src="{{ '/assets/img/mark.svg' | relative_url }}"
-            alt="Modular City seal"
+            alt="{{ site.title }} seal"
           >
           <span class="text-lg font-bold text-white">
-            Modular City
+            {{ site.title }}
           </span>
         </a>
         <p class="mt-4 text-sm text-gray-300">
-          A model civic website demonstrating best practices for transparent, accessible government.
+          {% if site.sample_city %}
+          {{ site.title }} is a sample city, not a real government.
+          {{ site.sample_city.operator }} runs it to show its products working.
+          {% else %}
+          {{ site.description }}
+          {% endif %}
         </p>
       </div>
 
@@ -123,24 +128,25 @@
           Contact
         </h3>
         <address class="mt-4 not-italic">
+          {% assign contact = site.data.civic.jurisdiction.contact %}
           <p class="text-sm text-gray-300">
-            100 Main Street<br>
-            Modular City, EX 00001
+            {{ contact.address.street }}<br>
+            {{ contact.address.city }}, {{ contact.address.state }} {{ contact.address.zip }}
           </p>
           <p class="mt-2 text-sm text-gray-300">
             <a
-              href="tel:+15555551000"
+              href="tel:+1{{ contact.phone | remove: '(' | remove: ')' | remove: '-' | remove: ' ' }}"
               class="hover:text-white"
             >
-              (555) 555-1000
+              {{ contact.phone }}
             </a>
           </p>
           <p class="mt-1 text-sm text-gray-300">
             <a
-              href="mailto:info@modularcity.org"
+              href="mailto:{{ contact.email }}"
               class="hover:text-white"
             >
-              info@modularcity.org
+              {{ contact.email }}
             </a>
           </p>
         </address>
@@ -169,19 +175,27 @@
           >
             Sign in
           </a>
+          {% if site.github_repo and site.github_repo != "" %}
           <a
-            href="https://github.com/civicstudio/modular-city"
+            href="{{ site.github_repo }}"
             class="hover:text-white"
           >
             View Source
           </a>
+          {% endif %}
         </div>
-        <p class="text-sm text-gray-300">
-          A model civic website by <a
+        <p
+          class="text-sm text-gray-300"
+          data-product-credit
+        >
+          {% if site.sample_city %}A sample city{% else %}A civic website{% endif %}{% if site.built_with %} built with <a
+            href="{{ site.built_with.url }}"
+            class="text-gray-300 underline hover:text-white"
+          >{{ site.built_with.name }}</a>{% endif %} by <a
             href="https://civic.studio"
             target="_blank"
             rel="noopener"
-            class="text-gray-300 hover:text-white"
+            class="text-gray-300 underline hover:text-white"
           >Civic Studio</a>
         </p>
       </div>

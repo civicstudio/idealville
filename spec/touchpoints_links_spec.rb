@@ -20,7 +20,7 @@ RSpec.describe 'Touchpoints links' do
 
   it 'links feedback to the hosted form and pre-fills the page it came from' do
     html = render(
-      '{% include touchpoints_feedback.html form=form page_url=url contact_email="feedback@modularcity.org" %}',
+      '{% include touchpoints_feedback.html form=form page_url=url contact_email="feedback@example.org" %}',
       'form' => { 'kind' => 'service', 'id' => FORM_ID },
       'url' => '/services/pothole-report.html'
     )
@@ -51,29 +51,62 @@ RSpec.describe 'Touchpoints links' do
     expect(html).not_to include('being set up')
   end
 
-  it 'links every service and park record to its production Touchpoints form and story' do
-    records = %w[services departments].flat_map do |name|
-      JSON.parse(File.read(File.join(ROOT, '_data', "#{name}.json")))
+  # Idealville's records live in _data/city/. The files in _data/ are the template's
+  # example city, whose Touchpoints forms belong to another site.
+  def records_in(dir)
+    %w[services departments].flat_map do |name|
+      JSON.parse(File.read(File.join(ROOT, dir, "#{name}.json")))
     end.select { |record| record['touchpoints'] }
-    expect(records.map { |record| record['id'] }).to include('pothole-report', 'modular-city-parks-recreation')
+  end
 
-    records.each do |record|
+  def touchpoints_ids(record)
+    request = record['touchpoints']['request'] || {}
+    [
+      record['touchpoints'].dig('feedback_form', 'id'),
+      request['intake_form_id'],
+      request['process_model_id'],
+      request['process_story_url']
+    ].compact
+  end
+
+  it "links no form or story that belongs to the template's example city" do
+    example_ids = records_in('_data').flat_map { |record| touchpoints_ids(record) }.uniq
+    expect(example_ids).not_to be_empty
+
+    city_records = records_in('_data/city')
+    expect(city_records.map { |record| record['id'] }).to include('pothole-report', 'idealville-parks-recreation')
+    borrowed = city_records.select { |record| (touchpoints_ids(record) & example_ids).any? }
+
+    expect(borrowed.map { |record| record['id'] }).to be_empty
+  end
+
+  it 'links each record to its own form and story once it has them, and says so until then' do
+    records_in('_data/city').each do |record|
       form = record['touchpoints']['feedback_form']
-      expect(form['id']).to match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/), "#{record['id']} has no feedback form id"
       html = render(
-        '{% include touchpoints_feedback.html form=form page_url=url contact_email="feedback@modularcity.org" %}',
+        '{% include touchpoints_feedback.html form=form page_url=url contact_email="feedback@example.org" %}',
         'form' => form,
         'url' => "/services/#{record['slug']}.html"
       )
-      expect(html).to include(%(href="https://touchpoints.app/touchpoints/#{form['id']}?page=))
+      if form['id']
+        expect(form['id']).to match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/), "#{record['id']} has a malformed form id"
+        expect(html).to include(%(href="https://touchpoints.app/touchpoints/#{form['id']}?page=))
+      else
+        expect(html).to include('Our online feedback form is being set up.')
+        expect(html).not_to include('/touchpoints/')
+      end
 
       request = record['touchpoints']['request']
       next unless request
 
       html = render('{% include touchpoints_request.html request=request %}', 'request' => request)
-      expect(html).to include(%(href="https://touchpoints.app/touchpoints/#{request['intake_form_id']}"))
-      expect(html).to include(%(href="#{request['process_story_url']}"))
-      expect(html).not_to include('being set up')
+      if request['intake_form_id']
+        expect(html).to include(%(href="https://touchpoints.app/touchpoints/#{request['intake_form_id']}"))
+        expect(html).not_to include('being set up')
+      else
+        expect(html).not_to include('/touchpoints/')
+      end
+      expect(html).to include(%(href="#{request['process_story_url']}")) if request['process_story_url']
     end
   end
 end

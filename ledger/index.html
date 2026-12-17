@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Check a City Record"
-description: "Recompute the fingerprint of a published city record, see how one fingerprint covers a whole day of records, and find the public checks Modular City uses."
+description: "Recompute the fingerprint of a published city record, see how one fingerprint covers a whole day of records, and find the public checks the city uses."
 permalink: /ledger/
 ---
 
@@ -18,7 +18,7 @@ permalink: /ledger/
     </h1>
     <p class="mt-4 text-lg text-gray-700">
       You shouldn't have to take the city's word for what a record says.
-      Every record Modular City publishes this way has a fingerprint: a short code computed from the file's exact contents.
+      Every record {{ site.title }} publishes this way has a fingerprint: a short code computed from the file's exact contents.
       If one character of the file changes, the fingerprint changes completely.
       You can recompute it yourself, on your own computer, and compare.
     </p>
@@ -35,7 +35,7 @@ permalink: /ledger/
         This is a worked example with fictional records
       </h2>
       <p class="mt-2 text-gray-900">
-        Modular City is a model city, and the minutes below describe no real meeting.
+        {{ site.title }} is a sample city, and the minutes below describe no real meeting.
         The example has not been anchored on a public blockchain yet, and the credential is unsigned.
         Everything on this page is computed from files you can download here, so every check works today.
       </p>
@@ -239,7 +239,7 @@ permalink: /ledger/
         3. Public checks at {{ reg.name }}
       </h2>
       <p class="mt-4 text-gray-700">
-        {{ reg.name }} is the open-source record layer Modular City is adopting to anchor and sign its records.
+        {{ reg.name }} is the open-source record layer {{ site.title }} is adopting to anchor and sign its records.
         These pages and data feeds are open to anyone, with no account.
         Statuses were last checked on {{ reg.checked_on }}.
       </p>
@@ -248,7 +248,7 @@ permalink: /ledger/
         data-registry-on-chain
       >
         {{ reg.on_chain.summary }}
-        Modular City records in the registry will carry the label "{{ reg.modular_city_label }}".
+        {{ site.title }} records in the registry will carry the label "{{ reg.modular_city_label }}".
       </p>
       <ul
         role="list"
@@ -319,7 +319,7 @@ permalink: /ledger/
         </li>
         <li>
           A signature from the city's published key proves who issued the record.
-          Modular City will add signed records once the registry's permanent keys are in place.
+          {{ site.title }} will add signed records once the registry's permanent keys are in place.
         </li>
         <li>
           None of this proves the minutes are accurate.
@@ -329,9 +329,9 @@ permalink: /ledger/
       <p class="mt-6 text-gray-700">
         Questions or ideas for what the city should publish this way are welcome at
         <a
-          href="mailto:info@modularcity.org"
+          href="mailto:{{ site.data.civic.jurisdiction.contact.email }}"
           class="font-semibold text-primary-800 underline hover:text-primary-950"
-        >info@modularcity.org</a>.
+        >{{ site.data.civic.jurisdiction.contact.email }}</a>.
       </p>
     </section>
   </div>

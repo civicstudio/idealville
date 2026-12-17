@@ -1,0 +1,60 @@
+{
+  "fictional": true,
+  "generated_by": "scripts/ledger_example.mjs",
+  "anchored_on_chain": false,
+  "artifact": {
+    "title": "Adopted minutes, City Council regular meeting, January 14, 2025",
+    "record": "IV-MTG-2025-0001",
+    "url": "/ledger/examples/2025-01-14-city-council-minutes.txt",
+    "sha256": "82ed3661f3e331506ead26583a75383e6568cf13a5f637164704d03be84b47f2"
+  },
+  "credential": {
+    "url": "/ledger/examples/2025-01-14-city-council-minutes.credential.json",
+    "sha256": "4e2f34d57f989e2ae507f9dab15d025591a6345cba8bdf186a58a87ef21e8d5a",
+    "names_sha256": "82ed3661f3e331506ead26583a75383e6568cf13a5f637164704d03be84b47f2"
+  },
+  "period": {
+    "period_kind": "day",
+    "period": "2025-01-28",
+    "algorithm": "rfc6962-sha256",
+    "leaf_count": 4,
+    "leaves": [
+      {
+        "index": 0,
+        "label": "Adopted minutes, City Council, January 14, 2025 (the credential above)",
+        "hash": "4e2f34d57f989e2ae507f9dab15d025591a6345cba8bdf186a58a87ef21e8d5a"
+      },
+      {
+        "index": 1,
+        "label": "Idealville fictional record: business license BL-2025-0007 issued",
+        "hash": "cf5d4695498ff9f9209022eb548b5b10c975893f369c7520dc258396dbbd7156"
+      },
+      {
+        "index": 2,
+        "label": "Idealville fictional record: building permit BP-2025-0013 finaled",
+        "hash": "191e4059c62dab10514f0fd210a0024fcb2d4a12b9b8bde92f5dbe5d3f25874a"
+      },
+      {
+        "index": 3,
+        "label": "Idealville fictional record: grant IVG-2025-0002 disbursement 1",
+        "hash": "ba22094f1ce457c4efcba5f51eeb57a774230b2575de42cabc776729f5e36e19"
+      }
+    ],
+    "root": "60f41735696eb94e612b11bbf80ed27b11f34cd253e4ee38b2d966c3a0355233"
+  },
+  "inclusion_proof": {
+    "leaf": "4e2f34d57f989e2ae507f9dab15d025591a6345cba8bdf186a58a87ef21e8d5a",
+    "leaf_index": 0,
+    "root": "60f41735696eb94e612b11bbf80ed27b11f34cd253e4ee38b2d966c3a0355233",
+    "proof": [
+      {
+        "hash": "ea15d4b00455bab4dbfc622599168cb63f200fc8db76b78c7c59be90fba2f1c2",
+        "position": "right"
+      },
+      {
+        "hash": "3999f10074636234c2a4850fc711a4cdcfef20eedc63842d3efa23caf6375590",
+        "position": "right"
+      }
+    ]
+  }
+}

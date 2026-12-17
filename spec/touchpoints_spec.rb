@@ -25,9 +25,9 @@ RSpec.describe 'Touchpoints feedback and request processes', type: :feature do
   it 'routes a pothole report through 311 with its Open311 code and expected response' do
     visit '/services/pothole-report.html'
 
-    expect(page).to have_text('MC311-POTHOLE')
+    expect(page).to have_text('IV311-POTHOLE')
     expect(page).to have_text('Inspection within 3 business days')
-    expect(page).to have_link('Report it through Modular City 311', href: '/311/#new-request')
+    expect(page).to have_link('Report it through Idealville 311', href: '/311/#new-request')
   end
 
   it 'states the public records response deadline' do
@@ -41,7 +41,7 @@ RSpec.describe 'Touchpoints feedback and request processes', type: :feature do
 
     expect(page).to have_css('h2#feedback-heading', text: 'Tell us about your park visit')
     expect(page).to have_css('li', text: 'Central Park')
-    expect(page).to have_link('parks@modularcity.org', href: 'mailto:parks@modularcity.org')
+    expect(page).to have_link('parks@idealville.org', href: 'mailto:parks@idealville.org')
   end
 
   it 'asks for park feedback on the Parks & Recreation department page' do

@@ -1,6 +1,8 @@
 ---
 layout: null
 ---
+{%- assign jurisdiction = site.data.civic.jurisdiction -%}
+{%- assign state = jurisdiction.state | default: jurisdiction.contact.address.state -%}
 {
   "@context": "https://project-open-data.cio.gov/v1.1/schema/catalog.jsonld",
   "@type": "dcat:Catalog",
@@ -10,7 +12,7 @@ layout: null
     {
       "@type": "dcat:Dataset",
       "title": "Civic Data",
-      "description": "Comprehensive open data about {{ site.data.civic.jurisdiction.name }} including jurisdiction information, government agencies, elected officials, services, and contact information. This dataset follows the civic.bot civic-data.json schema for interoperability with civic technology applications.",
+      "description": "Comprehensive open data about {{ jurisdiction.name }} including jurisdiction information, government agencies, elected officials, services, and contact information. This dataset follows the civic.bot civic-data.json schema for interoperability with civic technology applications.{% if jurisdiction.sample_notice %} {{ jurisdiction.sample_notice }}{% endif %}",
       "identifier": "{{ site.url }}/civic-data.json",
       "keyword": [
         "government",
@@ -25,22 +27,22 @@ layout: null
       "accessLevel": "public",
       "license": "https://creativecommons.org/publicdomain/zero/1.0/",
       "rights": "This dataset is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
-      "spatial": "{{ site.data.civic.jurisdiction.name }}, {{ site.data.civic.jurisdiction.state }}",
+      "spatial": "{{ jurisdiction.name }}{% if state %}, {{ state }}{% endif %}",
       "temporal": "{{ site.time | date: '%Y' }}",
       "accrualPeriodicity": "irregular",
       "language": ["en-US"],
       "contactPoint": {
         "@type": "vcard:Contact",
         "fn": "{{ site.data.civic.jurisdiction.name }} Open Data",
-        "hasEmail": "mailto:info@modularcity.org"
+        "hasEmail": "mailto:{{ site.data.civic.jurisdiction.contact.email }}"
       },
       "publisher": {
         "@type": "org:Organization",
-        "name": "{{ site.data.civic.jurisdiction.name }}",
+        "name": "{{ jurisdiction.name }}"{% if jurisdiction.state %},
         "subOrganizationOf": {
           "@type": "org:Organization",
-          "name": "{{ site.data.civic.jurisdiction.state }}"
-        }
+          "name": "{{ jurisdiction.state }}"
+        }{% endif %}
       },
       "distribution": [
         {
@@ -58,7 +60,7 @@ layout: null
     {
       "@type": "dcat:Dataset",
       "title": "Public Calendar",
-      "description": "Schedule of public meetings, community events, and important deadlines for {{ site.data.civic.jurisdiction.name }}. Includes City Council meetings, Planning Commission meetings, Parks and Recreation events, and civic participation deadlines.",
+      "description": "Schedule of public meetings, community events, and important deadlines for {{ site.data.civic.jurisdiction.name }}. Includes City Council meetings, Planning Commission meetings, Parks and Recreation events, and civic participation deadlines.{% if jurisdiction.sample_notice %} {{ jurisdiction.sample_notice }}{% endif %}",
       "identifier": "{{ site.url }}/calendar.ics",
       "keyword": [
         "calendar",
@@ -73,22 +75,22 @@ layout: null
       "accessLevel": "public",
       "license": "https://creativecommons.org/publicdomain/zero/1.0/",
       "rights": "This dataset is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
-      "spatial": "{{ site.data.civic.jurisdiction.name }}, {{ site.data.civic.jurisdiction.state }}",
+      "spatial": "{{ jurisdiction.name }}{% if state %}, {{ state }}{% endif %}",
       "temporal": "{{ site.time | date: '%Y' }}/{{ site.time | date: '%Y' | plus: 1 }}",
       "accrualPeriodicity": "R/P1M",
       "language": ["en-US"],
       "contactPoint": {
         "@type": "vcard:Contact",
         "fn": "{{ site.data.civic.jurisdiction.name }} City Clerk",
-        "hasEmail": "mailto:clerk@modularcity.org"
+        "hasEmail": "mailto:clerk@{{ site.url | remove: 'https://' | remove: 'http://' }}"
       },
       "publisher": {
         "@type": "org:Organization",
-        "name": "{{ site.data.civic.jurisdiction.name }}",
+        "name": "{{ jurisdiction.name }}"{% if jurisdiction.state %},
         "subOrganizationOf": {
           "@type": "org:Organization",
-          "name": "{{ site.data.civic.jurisdiction.state }}"
-        }
+          "name": "{{ jurisdiction.state }}"
+        }{% endif %}
       },
       "distribution": [
         {
@@ -98,15 +100,15 @@ layout: null
           "downloadURL": "{{ site.url }}/calendar.ics",
           "mediaType": "text/calendar",
           "format": "ICS"
-        },
+        }{% if site.github_repo and site.github_repo != "" %},
         {
           "@type": "dcat:Distribution",
           "title": "Calendar Data (JSON)",
           "description": "Structured calendar data in JSON format.",
-          "accessURL": "https://github.com/civicstudio/modular-city/blob/main/_data/calendar.json",
+          "accessURL": "{{ site.github_repo }}/blob/main/{{ site.data_dir }}/calendar.json",
           "mediaType": "application/json",
           "format": "JSON"
-        }
+        }{% endif %}
       ],
       "theme": ["Government Operations", "Public Meetings"]
     }

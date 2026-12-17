@@ -1,9 +1,25 @@
-url: "https://modularcity.org"
+url: "https://idealville.org"
 baseurl: ""
 data_dir: _data/city
 
-title: "Modular City"
-description: "A model municipal website demonstrating best practices for civic web presence, open data, and transparent government."
+title: "Idealville"
+description: "The city website of Idealville, a sample city that Civic Studio runs to show its products working. Idealville is not a real government."
+
+# Set for a sample (fictional) city: every page then carries a sample notice in place of
+# the "official website" banner. Remove this block for a real agency.
+sample_city:
+  operator: "Civic Studio"
+  operator_url: "https://civic.studio"
+
+# The product this site is built with, credited in the footer.
+built_with:
+  name: "Modular City"
+  url: "https://modularcity.org"
+
+# The public repository that holds this site's source and city data, for example
+# "https://github.com/civicstudio/idealville". "View Source" and "Data source" links
+# appear only when it is set.
+github_repo: ""
 
 # Hosted Touchpoints instance for feedback forms and request processes.
 # Pages link to it; the build never calls it.
@@ -44,4 +60,8 @@ exclude:
   - Rakefile
   - CLAUDE.md
   - scripts
-  - seed/README.md
+  - seed
+  - docs
+  - PLAN.md
+  # The template's own DID document. A city publishes one once it has its own key.
+  - .well-known/did.json

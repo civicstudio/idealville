@@ -1,11 +1,11 @@
 FICTIONAL EXAMPLE RECORD
-Modular City is a model city. These minutes describe no real meeting, people or decisions.
+Idealville is a sample city run by Civic Studio. These minutes describe no real meeting, people or decisions.
 Published under CC0-1.0 so anyone can use this file to practise checking a record.
 
-MODULAR CITY CITY COUNCIL
+IDEALVILLE CITY COUNCIL
 Minutes of the regular meeting of January 14, 2025
-Record: MC-MTG-2025-0001 (meeting-001)
-Place: Council Chamber, Modular City Hall, 100 Main Street, Modular City, EX 00001
+Record: IV-MTG-2025-0001 (meeting-001)
+Place: Council Chamber, Idealville City Hall, 100 Main Street, Idealville, EX 00001
 Format: hybrid (in person and online)
 
 1. Call to order
@@ -28,4 +28,4 @@ The Council directed staff to publish fingerprints for all adopted minutes, 5 ay
 The meeting adjourned at 7:12 p.m.
 
 Adopted by the City Council on January 28, 2025.
-Attest: City Clerk, Modular City
+Attest: City Clerk, Idealville

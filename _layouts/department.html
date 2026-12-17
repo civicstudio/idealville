@@ -246,18 +246,20 @@ layout: default
     </div>
 
     <!-- Data source -->
+    {% if site.github_repo and site.github_repo != "" %}
     <footer class="mt-12 pt-6 border-t border-gray-200 text-center">
       <p class="text-sm text-gray-700">
         Data source:
         <a
-          href="https://github.com/civicstudio/modular-city/blob/main/_data/departments.json"
+          href="{{ site.github_repo }}/blob/main/{{ site.data_dir }}/departments.json"
           class="text-primary-800 hover:text-primary-500"
           target="_blank"
           rel="noopener"
         >
-          _data/departments.json
+          {{ site.data_dir }}/departments.json
         </a>
       </p>
     </footer>
+    {% endif %}
   </div>
 </main>

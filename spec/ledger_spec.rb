@@ -5,12 +5,13 @@ require 'net/http'
 
 # Story: As a resident, I want to check that a published city record is
 # unchanged, so that I don't have to take the city's word for it.
-# Runs against the built site served on localhost:4000 (see Rakefile).
+# Runs against the built site in _site/, served by Capybara on its own port
+# (see spec_helper.rb), so it needs no other server and no fixed port.
 RSpec.describe 'Check a city record (/ledger/)', type: :feature do
-  LEDGER_BASE = 'http://localhost:4000'
+  REGISTRY_DATA = File.expand_path('../_data/city/public_registry.json', __dir__)
 
   def fetch(path)
-    Net::HTTP.get_response(URI("#{LEDGER_BASE}#{path}"))
+    Net::HTTP.get_response(URI("#{Capybara.current_session.server.base_url}#{path}"))
   end
 
   # RFC 6962 inclusion check, written independently of scripts/ledger_example.mjs
@@ -64,7 +65,7 @@ RSpec.describe 'Check a city record (/ledger/)', type: :feature do
   end
 
   it 'shows the fingerprint and root in the HTML itself, with no JavaScript needed' do
-    html = fetch('/ledger/').body
+    html = fetch('/ledger/index.html').body
     expect(html).to include(example['artifact']['sha256'])
     expect(html).to include(example['period']['root'])
     expect(html).not_to include('<iframe')
@@ -72,7 +73,7 @@ RSpec.describe 'Check a city record (/ledger/)', type: :feature do
 
   it 'links registry checks only when they are live' do
     visit '/ledger/index.html'
-    registry = JSON.parse(File.read(File.expand_path('../_data/public_registry.json', __dir__)))
+    registry = JSON.parse(File.read(REGISTRY_DATA))
     registry['checks'].each do |check|
       item = find("[data-registry-check='#{check['id']}']")
       if check['status'] == 'live'
@@ -85,7 +86,7 @@ RSpec.describe 'Check a city record (/ledger/)', type: :feature do
 
   it 'explains each registry check that carries a note' do
     visit '/ledger/index.html'
-    registry = JSON.parse(File.read(File.expand_path('../_data/public_registry.json', __dir__)))
+    registry = JSON.parse(File.read(REGISTRY_DATA))
     noted = registry['checks'].select { |check| check['note'] }
     expect(noted.map { |check| check['id'] }).to include('periods', 'anchor-proof')
     noted.each do |check|

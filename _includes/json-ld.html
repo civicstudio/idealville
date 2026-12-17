@@ -2,6 +2,8 @@
 JSON-LD Structured Data for SEO and discoverability
 {% endcomment %}
 
+{% assign jurisdiction = site.data.civic.jurisdiction %}
+{% assign city_name = jurisdiction.short_name | default: jurisdiction.name %}
 {% if page.layout == 'default' or page.layout == nil %}
 <script type="application/ld+json">
 {
@@ -10,23 +12,28 @@ JSON-LD Structured Data for SEO and discoverability
   "name": "{{ site.data.civic.jurisdiction.name }}",
   "url": "{{ site.url }}{{ site.baseurl }}/",
   "logo": "{{ site.url }}{{ site.baseurl }}/assets/img/mark.svg",
-  "description": "{{ site.description }}",
+  "description": {{ site.description | jsonify }},
+  {% if jurisdiction.sample_notice %}
+  "disambiguatingDescription": {{ jurisdiction.sample_notice | jsonify }},
+  {% endif %}
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "100 Main Street",
-    "addressLocality": "Modular City",
-    "addressRegion": "EX",
-    "postalCode": "00001",
+    "streetAddress": {{ jurisdiction.contact.address.street | jsonify }},
+    "addressLocality": {{ jurisdiction.contact.address.city | jsonify }},
+    "addressRegion": {{ jurisdiction.contact.address.state | jsonify }},
+    "postalCode": {{ jurisdiction.contact.address.zip | jsonify }},
     "addressCountry": "US"
   },
-  "telephone": "(555) 555-1000",
-  "email": "info@modularcity.org",
+  "telephone": {{ jurisdiction.contact.phone | jsonify }},
+  "email": {{ jurisdiction.contact.email | jsonify }},
+  {% if site.github_repo and site.github_repo != "" %}
   "sameAs": [
-    "https://github.com/civicstudio/modular-city"
+    {{ site.github_repo | jsonify }}
   ],
+  {% endif %}
   "areaServed": {
     "@type": "City",
-    "name": "Modular City"
+    "name": {{ city_name | jsonify }}
   }
 }
 </script>
@@ -39,7 +46,7 @@ JSON-LD Structured Data for SEO and discoverability
   "@type": "WebSite",
   "name": "{{ site.title }}",
   "url": "{{ site.url }}{{ site.baseurl }}/",
-  "description": "{{ site.description }}",
+  "description": {{ site.description | jsonify }},
   "publisher": {
     "@type": "GovernmentOrganization",
     "name": "{{ site.data.civic.jurisdiction.name }}"
@@ -70,7 +77,7 @@ JSON-LD Structured Data for SEO and discoverability
       },
       "areaServed": {
         "@type": "City",
-        "name": "Modular City"
+        "name": {{ city_name | jsonify }}
       }
       {% if service.url %},
       "url": "{{ service.url }}"
@@ -131,7 +138,7 @@ JSON-LD Structured Data for SEO and discoverability
       "location": {
         "@type": "Place",
         "name": "{{ event.location }}",
-        "address": "{{ event.address | default: 'Modular City, EX' }}"
+        "address": "{{ event.address | default: city_name }}"
       },
       "organizer": {
         "@type": "GovernmentOrganization",
