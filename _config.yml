@@ -19,7 +19,7 @@ built_with:
 # The public repository that holds this site's source and city data, for example
 # "https://github.com/civicstudio/idealville". "View Source" and "Data source" links
 # appear only when it is set.
-github_repo: ""
+github_repo: "https://github.com/civicstudio/idealville"
 
 # Hosted Touchpoints instance for feedback forms and request processes.
 # Pages link to it; the build never calls it.

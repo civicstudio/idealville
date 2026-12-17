@@ -107,7 +107,7 @@ RSpec.describe 'Sample city notice', type: :feature do
     expect(organization['email']).to eq(contact['email'])
     expect(organization['telephone']).to eq(contact['phone'])
     expect(organization.dig('address', 'addressLocality')).to eq(contact.dig('address', 'city'))
-    expect(organization).not_to have_key('sameAs')
+    expect(organization['sameAs']).to eq([SITE_CONFIG['github_repo']])
   end
 
   it 'keeps every JSON-LD block and JSON feed parseable' do
@@ -131,11 +131,12 @@ RSpec.describe 'Sample city notice', type: :feature do
     expect(find('footer [data-product-credit]')).to have_text("A sample city built with Modular City by #{OPERATOR}")
   end
 
-  it 'links to source only once the site has a public repository' do
-    expect(SITE_CONFIG['github_repo'].to_s).to be_empty
+  it "links to the site's own source and its own data" do
+    repo = SITE_CONFIG.fetch('github_repo')
+    expect(repo).to eq('https://github.com/civicstudio/idealville')
     visit '/services/pothole-report.html'
 
-    expect(page).to have_no_link('View Source')
-    expect(page).to have_no_text('Data source:')
+    expect(page).to have_link('View Source', href: repo)
+    expect(page).to have_link('_data/city/services.json', href: "#{repo}/blob/main/_data/city/services.json")
   end
 end
