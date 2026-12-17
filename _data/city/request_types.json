@@ -64,5 +64,16 @@
     "department": "Public Works",
     "expected_response": "Inspection within 5 business days",
     "keywords": "sidewalk, curb, accessibility, trip hazard"
+  },
+  {
+    "service_code": "IV311-WATERLEAK",
+    "service_name": "Water leak or sewer problem",
+    "description": "Report water running in the street, a broken hydrant, or a sewer backup in a public main.",
+    "metadata": true,
+    "type": "realtime",
+    "group": "Water and sewer",
+    "department": "Utilities",
+    "expected_response": "Crew dispatched within 4 hours",
+    "keywords": "water, leak, hydrant, sewer, main"
   }
 ]

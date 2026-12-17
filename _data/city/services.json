@@ -191,8 +191,7 @@
       "Service will be activated/stopped on your requested date"
     ],
     "related_services": [
-      "streetlight-outage",
-      "pothole-report"
+      "utility-bill"
     ],
     "touchpoints": {
       "feedback_form": {
@@ -381,6 +380,232 @@
       "Receive payment confirmation"
     ],
     "related_services": [],
+    "touchpoints": {
+      "feedback_form": {
+        "kind": "service",
+        "id": null
+      }
+    }
+  },
+  {
+    "id": "utility-bill",
+    "civic_data_id": "idealville-utility-bill",
+    "slug": "utility-bill",
+    "name": "Pay a Water and Sewer Bill",
+    "user_need": {
+      "as_a": "utility customer",
+      "i_need_to": "pay my water and sewer bill",
+      "so_that": "my service continues and I avoid late fees"
+    },
+    "need_is_met_when": [
+      "can see the amount due and the due date",
+      "can pay online, by mail or in person",
+      "receives a receipt",
+      "can set up automatic payments"
+    ],
+    "why_this_service_exists": [
+      "The city runs its own water and sewer systems",
+      "Rates pay for safe drinking water and treatment",
+      "Clear billing helps customers plan"
+    ],
+    "steps": [
+      "Find your account number on a recent bill",
+      "Choose how to pay: online, by mail or at City Hall",
+      "Pay the amount due by the date on your bill",
+      "Keep your receipt"
+    ],
+    "related_services": [
+      "water-service",
+      "tax-payment"
+    ],
+    "touchpoints": {
+      "feedback_form": {
+        "kind": "service",
+        "id": null
+      }
+    }
+  },
+  {
+    "id": "rental-assistance",
+    "civic_data_id": "idealville-rental-assistance",
+    "slug": "rental-assistance",
+    "name": "Apply for Rental Assistance",
+    "user_need": {
+      "as_a": "renter",
+      "i_need_to": "apply for help paying my rent",
+      "so_that": "my household can stay housed"
+    },
+    "need_is_met_when": [
+      "understands who qualifies",
+      "can apply online or with a housing specialist",
+      "knows where the application stands",
+      "is told the decision in writing"
+    ],
+    "why_this_service_exists": [
+      "Stable housing keeps families and neighborhoods strong",
+      "The city administers housing vouchers locally",
+      "Clear steps make a long process easier to follow"
+    ],
+    "steps": [
+      "Check the income limits for your household size",
+      "Gather identification and proof of income",
+      "Submit your application",
+      "A housing specialist contacts you about next steps"
+    ],
+    "related_services": [
+      "public-records"
+    ],
+    "touchpoints": {
+      "feedback_form": {
+        "kind": "service",
+        "id": null
+      }
+    }
+  },
+  {
+    "id": "police-report",
+    "civic_data_id": "idealville-police-report",
+    "slug": "police-report",
+    "name": "Request a Police Report",
+    "user_need": {
+      "as_a": "person involved in an incident",
+      "i_need_to": "get a copy of the police report",
+      "so_that": "I can file an insurance claim or keep it for my records"
+    },
+    "need_is_met_when": [
+      "knows whether they may receive the report",
+      "can request it online or in person",
+      "knows the fee before paying",
+      "receives the report or a written reason"
+    ],
+    "why_this_service_exists": [
+      "Reports support insurance claims and court cases",
+      "State law sets who may receive a report",
+      "A clear request path saves a trip to the station"
+    ],
+    "steps": [
+      "Find your report number, or note the date and place",
+      "Submit the request with your identification",
+      "Pay the fee if one applies",
+      "Receive the report by email or pick it up"
+    ],
+    "related_services": [
+      "public-records"
+    ],
+    "touchpoints": {
+      "feedback_form": {
+        "kind": "service",
+        "id": null
+      }
+    }
+  },
+  {
+    "id": "fire-inspection",
+    "civic_data_id": "idealville-fire-inspection",
+    "slug": "fire-inspection",
+    "name": "Schedule a Fire Safety Inspection",
+    "user_need": {
+      "as_a": "business owner",
+      "i_need_to": "schedule a fire safety inspection",
+      "so_that": "I can open on time and keep my customers safe"
+    },
+    "need_is_met_when": [
+      "knows which inspection applies",
+      "can pick a date",
+      "knows what the inspector checks",
+      "receives the result in writing"
+    ],
+    "why_this_service_exists": [
+      "Inspections prevent fires and injuries",
+      "The fire code requires them for many businesses",
+      "A scheduled visit avoids surprises"
+    ],
+    "steps": [
+      "Check which inspection your business or event needs",
+      "Request a date",
+      "Walk the site with the inspector",
+      "Fix anything noted and receive your approval"
+    ],
+    "related_services": [
+      "business-license",
+      "building-permit"
+    ],
+    "touchpoints": {
+      "feedback_form": {
+        "kind": "service",
+        "id": null
+      }
+    }
+  },
+  {
+    "id": "city-jobs",
+    "civic_data_id": "idealville-city-jobs",
+    "slug": "city-jobs",
+    "name": "Apply for a City Job",
+    "user_need": {
+      "as_a": "job seeker",
+      "i_need_to": "find and apply for a job with the city",
+      "so_that": "I can serve my community and build a career"
+    },
+    "need_is_met_when": [
+      "can see every open position and its pay",
+      "can apply online",
+      "knows the closing date",
+      "hears back about the application"
+    ],
+    "why_this_service_exists": [
+      "City services depend on skilled people",
+      "Open hiring is fair hiring",
+      "Posting pay and requirements respects applicants' time"
+    ],
+    "steps": [
+      "Browse open positions",
+      "Read the requirements and the closing date",
+      "Submit your application and resume",
+      "Human Resources contacts you about next steps"
+    ],
+    "related_services": [
+      "public-records"
+    ],
+    "touchpoints": {
+      "feedback_form": {
+        "kind": "service",
+        "id": null
+      }
+    }
+  },
+  {
+    "id": "open-a-business",
+    "civic_data_id": "idealville-open-a-business",
+    "slug": "open-a-business",
+    "name": "Get Help Opening a Business",
+    "user_need": {
+      "as_a": "person starting a business",
+      "i_need_to": "understand what the city requires before I open",
+      "so_that": "I can plan my costs and open on schedule"
+    },
+    "need_is_met_when": [
+      "has one person to ask",
+      "knows which permits and licenses apply",
+      "knows the order of the steps and how long each takes",
+      "is introduced to each department involved"
+    ],
+    "why_this_service_exists": [
+      "Local businesses create jobs and pay for city services",
+      "Opening a business touches several departments",
+      "One guide saves weeks of guesswork"
+    ],
+    "steps": [
+      "Tell us about your business",
+      "Meet with a business liaison",
+      "Receive a checklist of permits, licenses and inspections",
+      "Work through the checklist with your liaison"
+    ],
+    "related_services": [
+      "business-license",
+      "building-permit",
+      "fire-inspection"
+    ],
     "touchpoints": {
       "feedback_form": {
         "kind": "service",

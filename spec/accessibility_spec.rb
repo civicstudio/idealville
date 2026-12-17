@@ -22,7 +22,12 @@ RSpec.describe 'WCAG AAA Accessibility', type: :feature do
     '/services/facility-rental.html',
     '/services/public-records.html',
     '/services/program-registration.html',
-    '/ledger/index.html'
+    '/ledger/index.html',
+    '/departments/utilities.html',
+    '/departments/city-manager.html',
+    '/services/utility-bill.html',
+    '/services/rental-assistance.html',
+    '/2026/12/14/report-a-water-leak-with-idealville-311.html'
   ].freeze
 
   # WCAG AAA includes all A, AA, and AAA criteria

@@ -6,7 +6,11 @@
     "description": "Apply for or renew the license required to operate a business in Idealville.",
     "service_type": "lifecycle management",
     "category": "permits_licenses",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville", "identifier": "idealville"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
     "target_audience": "Business owners",
     "website_url": "/services/business-license",
     "provided_online": true,
@@ -22,7 +26,11 @@
     "description": "Request copies of city records and track the response from the responsible department.",
     "service_type": "support",
     "category": "records_documents",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville", "identifier": "idealville"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
     "target_audience": "Residents, journalists, and researchers",
     "website_url": "/services/public-records",
     "provided_online": true,
@@ -38,7 +46,11 @@
     "description": "Check eligibility, register to vote, and learn where to vote in local elections.",
     "service_type": "lifecycle management",
     "category": "elections_voting",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville", "identifier": "idealville"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
     "target_audience": "Eligible residents",
     "website_url": "/services/voter-registration",
     "provided_online": true,
@@ -54,7 +66,11 @@
     "description": "Tell Public Works where a pothole is located and follow its repair status.",
     "service_type": "digital self-service",
     "category": "transportation",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville", "identifier": "idealville"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
     "target_audience": "Drivers, cyclists, and pedestrians",
     "website_url": "/services/pothole-report",
     "provided_online": true,
@@ -70,14 +86,18 @@
     "description": "Schedule municipal water service when moving into or out of an address.",
     "service_type": "lifecycle management",
     "category": "utilities",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville water service area", "identifier": "idealville-water"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville water service area",
+      "identifier": "idealville-water"
+    },
     "target_audience": "Property owners and tenants",
     "website_url": "/services/water-service",
     "provided_online": true,
     "provided_in_person": true,
     "status": "published",
-    "organization_external_id": "idealville-public-works",
-    "organization_name": "Public Works"
+    "organization_external_id": "idealville-utilities",
+    "organization_name": "Utilities"
   },
   {
     "id": "idealville-streetlight-outage",
@@ -86,7 +106,11 @@
     "description": "Report a broken, dark, or flickering street light for repair.",
     "service_type": "digital self-service",
     "category": "utilities",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville", "identifier": "idealville"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
     "target_audience": "Residents and visitors",
     "website_url": "/services/streetlight-outage",
     "provided_online": true,
@@ -102,7 +126,10 @@
     "description": "Find and reserve park pavilions, community rooms, and athletic fields.",
     "service_type": "digital self-service",
     "category": "recreation",
-    "service_area": {"@type": "Place", "name": "Idealville parks and facilities"},
+    "service_area": {
+      "@type": "Place",
+      "name": "Idealville parks and facilities"
+    },
     "target_audience": "Residents and community organizations",
     "website_url": "/services/facility-rental",
     "provided_online": true,
@@ -118,7 +145,11 @@
     "description": "Browse and register for sports leagues, classes, camps, and community activities.",
     "service_type": "digital self-service",
     "category": "recreation",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville", "identifier": "idealville"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
     "target_audience": "Residents and families",
     "website_url": "/services/program-registration",
     "provided_online": true,
@@ -134,14 +165,18 @@
     "description": "Submit plans and apply for construction, renovation, or demolition permits.",
     "service_type": "lifecycle management",
     "category": "permits_licenses",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville", "identifier": "idealville"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
     "target_audience": "Property owners and contractors",
     "website_url": "/services/building-permit",
     "provided_online": true,
     "provided_in_person": true,
     "status": "published",
-    "organization_external_id": "idealville-planning",
-    "organization_name": "Planning & Zoning"
+    "organization_external_id": "idealville-community-development",
+    "organization_name": "Community Development"
   },
   {
     "id": "idealville-tax-payment",
@@ -150,7 +185,11 @@
     "description": "Look up a property tax bill, review its due date, and make a payment.",
     "service_type": "digital self-service",
     "category": "payments_taxes",
-    "service_area": {"@type": "AdministrativeArea", "name": "Idealville", "identifier": "idealville"},
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
     "target_audience": "Property owners",
     "website_url": "/services/tax-payment",
     "provided_online": true,
@@ -158,5 +197,125 @@
     "status": "published",
     "organization_external_id": "idealville-finance",
     "organization_name": "Finance Department"
+  },
+  {
+    "id": "idealville-utility-bill",
+    "slug": "utility-bill",
+    "name": "Pay a water and sewer bill",
+    "description": "Pay your city water and sewer bill, or set up automatic payments.",
+    "service_type": "digital self-service",
+    "category": "utilities",
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
+    "target_audience": "Utility customers",
+    "website_url": "/services/utility-bill",
+    "provided_online": true,
+    "provided_in_person": true,
+    "status": "published",
+    "organization_external_id": "idealville-utilities",
+    "organization_name": "Utilities"
+  },
+  {
+    "id": "idealville-rental-assistance",
+    "slug": "rental-assistance",
+    "name": "Apply for rental assistance",
+    "description": "Apply for help paying rent through the city's housing voucher program.",
+    "service_type": "lifecycle management",
+    "category": "housing",
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
+    "target_audience": "Renters with low incomes",
+    "website_url": "/services/rental-assistance",
+    "provided_online": true,
+    "provided_in_person": true,
+    "status": "published",
+    "organization_external_id": "idealville-housing",
+    "organization_name": "Housing & Community Services"
+  },
+  {
+    "id": "idealville-police-report",
+    "slug": "police-report",
+    "name": "Request a police report",
+    "description": "Request a copy of a police report for a collision, theft or other incident.",
+    "service_type": "support",
+    "category": "public_safety",
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
+    "target_audience": "People involved in an incident, and their insurers",
+    "website_url": "/services/police-report",
+    "provided_online": true,
+    "provided_in_person": true,
+    "status": "published",
+    "organization_external_id": "idealville-police",
+    "organization_name": "Police Department"
+  },
+  {
+    "id": "idealville-fire-inspection",
+    "slug": "fire-inspection",
+    "name": "Schedule a fire safety inspection",
+    "description": "Schedule the fire and life safety inspection a business or event needs.",
+    "service_type": "lifecycle management",
+    "category": "public_safety",
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
+    "target_audience": "Business owners and event organizers",
+    "website_url": "/services/fire-inspection",
+    "provided_online": true,
+    "provided_in_person": true,
+    "status": "published",
+    "organization_external_id": "idealville-fire",
+    "organization_name": "Fire Department"
+  },
+  {
+    "id": "idealville-city-jobs",
+    "slug": "city-jobs",
+    "name": "Apply for a city job",
+    "description": "See open positions with the City of Idealville and apply online.",
+    "service_type": "digital self-service",
+    "category": "employment",
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
+    "target_audience": "Job seekers",
+    "website_url": "/services/city-jobs",
+    "provided_online": true,
+    "provided_in_person": true,
+    "status": "published",
+    "organization_external_id": "idealville-human-resources",
+    "organization_name": "Human Resources"
+  },
+  {
+    "id": "idealville-open-a-business",
+    "slug": "open-a-business",
+    "name": "Get help opening a business",
+    "description": "Meet with a business liaison who walks you through sites, permits and licenses.",
+    "service_type": "support",
+    "category": "business",
+    "service_area": {
+      "@type": "AdministrativeArea",
+      "name": "Idealville",
+      "identifier": "idealville"
+    },
+    "target_audience": "Entrepreneurs and business owners",
+    "website_url": "/services/open-a-business",
+    "provided_online": true,
+    "provided_in_person": true,
+    "status": "published",
+    "organization_external_id": "idealville-economic-development",
+    "organization_name": "Economic Development"
   }
 ]

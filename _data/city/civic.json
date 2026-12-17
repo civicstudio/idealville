@@ -8,7 +8,7 @@
     "short_name": "Idealville",
     "type": "municipal",
     "parent_id": "example-state",
-    "population": 45000,
+    "population": 10000,
     "website": "https://idealville.org",
     "timezone": "America/Los_Angeles",
     "sample": true,
@@ -22,6 +22,15 @@
         "state": "EX",
         "zip": "00001"
       }
+    },
+    "government_form": "council-manager",
+    "council": {
+      "mayor": "elected citywide",
+      "districts": 6
+    },
+    "location": {
+      "latitude": 38.3539,
+      "longitude": -121.9728
     }
   },
   "agencies": [
@@ -31,7 +40,7 @@
       "jurisdiction_id": "idealville",
       "type": "legislative",
       "description": "Elected governing body of the City of Idealville",
-      "website": "https://idealville.org/council/",
+      "website": "https://idealville.org/government",
       "phone": "(555) 555-0100",
       "email": "council@idealville.org",
       "address": {
@@ -56,7 +65,7 @@
       "jurisdiction_id": "idealville",
       "type": "department",
       "description": "Official records, elections, and licensing",
-      "website": "https://idealville.org/departments/clerk/",
+      "website": "https://idealville.org/departments/city-clerk",
       "phone": "(555) 555-0101",
       "email": "clerk@idealville.org",
       "address": {
@@ -81,7 +90,7 @@
       "jurisdiction_id": "idealville",
       "type": "department",
       "description": "Roads, water, and utilities",
-      "website": "https://idealville.org/departments/public-works/",
+      "website": "https://idealville.org/departments/public-works",
       "phone": "(555) 555-0102",
       "email": "publicworks@idealville.org",
       "address": {
@@ -106,7 +115,7 @@
       "jurisdiction_id": "idealville",
       "type": "department",
       "description": "Parks, programs, and facilities",
-      "website": "https://idealville.org/departments/parks/",
+      "website": "https://idealville.org/departments/parks-recreation",
       "phone": "(555) 555-0103",
       "email": "parks@idealville.org",
       "address": {
@@ -131,7 +140,7 @@
       "jurisdiction_id": "idealville",
       "type": "department",
       "description": "Public safety and law enforcement",
-      "website": "https://idealville.org/departments/police/",
+      "website": "https://idealville.org/departments/police",
       "phone": "(555) 555-0104",
       "email": "police@idealville.org",
       "address": {
@@ -156,7 +165,7 @@
       "jurisdiction_id": "idealville",
       "type": "department",
       "description": "Fire, EMS, and prevention services",
-      "website": "https://idealville.org/departments/fire/",
+      "website": "https://idealville.org/departments/fire",
       "phone": "(555) 555-0105",
       "email": "fire@idealville.org",
       "address": {
@@ -176,14 +185,14 @@
       }
     },
     {
-      "id": "idealville-planning",
-      "name": "Planning & Zoning",
+      "id": "idealville-community-development",
+      "name": "Community Development",
       "jurisdiction_id": "idealville",
       "type": "department",
-      "description": "Permits, land use, and inspections",
-      "website": "https://idealville.org/departments/planning/",
+      "description": "Planning, zoning, building permits and inspections",
+      "website": "https://idealville.org/departments/community-development",
       "phone": "(555) 555-0106",
-      "email": "planning@idealville.org",
+      "email": "communitydevelopment@idealville.org",
       "address": {
         "street": "100 Main Street",
         "city": "Idealville",
@@ -206,11 +215,161 @@
       "jurisdiction_id": "idealville",
       "type": "department",
       "description": "Budget, taxes, and procurement",
-      "website": "https://idealville.org/departments/finance/",
+      "website": "https://idealville.org/departments/finance",
       "phone": "(555) 555-0107",
       "email": "finance@idealville.org",
       "address": {
         "street": "100 Main Street",
+        "city": "Idealville",
+        "state": "EX",
+        "zip": "00001"
+      },
+      "hours": {
+        "monday": "8:00 AM - 5:00 PM",
+        "tuesday": "8:00 AM - 5:00 PM",
+        "wednesday": "8:00 AM - 5:00 PM",
+        "thursday": "8:00 AM - 5:00 PM",
+        "friday": "8:00 AM - 5:00 PM",
+        "saturday": null,
+        "sunday": null
+      }
+    },
+    {
+      "id": "idealville-city-manager",
+      "name": "City Manager's Office",
+      "jurisdiction_id": "idealville",
+      "type": "department",
+      "description": "Carries out the Council's direction and leads the city's departments",
+      "website": "https://idealville.org/departments/city-manager",
+      "phone": "(555) 555-0111",
+      "email": "citymanager@idealville.org",
+      "address": {
+        "street": "100 Main Street",
+        "city": "Idealville",
+        "state": "EX",
+        "zip": "00001"
+      },
+      "hours": {
+        "monday": "8:00 AM - 5:00 PM",
+        "tuesday": "8:00 AM - 5:00 PM",
+        "wednesday": "8:00 AM - 5:00 PM",
+        "thursday": "8:00 AM - 5:00 PM",
+        "friday": "8:00 AM - 5:00 PM",
+        "saturday": null,
+        "sunday": null
+      }
+    },
+    {
+      "id": "idealville-city-attorney",
+      "name": "City Attorney's Office",
+      "jurisdiction_id": "idealville",
+      "type": "department",
+      "description": "Legal advice to the Council and city departments",
+      "website": "https://idealville.org/departments/city-attorney",
+      "phone": "(555) 555-0110",
+      "email": "attorney@idealville.org",
+      "address": {
+        "street": "100 Main Street",
+        "city": "Idealville",
+        "state": "EX",
+        "zip": "00001"
+      },
+      "hours": {
+        "monday": "8:00 AM - 5:00 PM",
+        "tuesday": "8:00 AM - 5:00 PM",
+        "wednesday": "8:00 AM - 5:00 PM",
+        "thursday": "8:00 AM - 5:00 PM",
+        "friday": "8:00 AM - 5:00 PM",
+        "saturday": null,
+        "sunday": null
+      }
+    },
+    {
+      "id": "idealville-economic-development",
+      "name": "Economic Development",
+      "jurisdiction_id": "idealville",
+      "type": "department",
+      "description": "Helps businesses open, grow and stay in Idealville",
+      "website": "https://idealville.org/departments/economic-development",
+      "phone": "(555) 555-0112",
+      "email": "business@idealville.org",
+      "address": {
+        "street": "100 Main Street",
+        "city": "Idealville",
+        "state": "EX",
+        "zip": "00001"
+      },
+      "hours": {
+        "monday": "8:00 AM - 5:00 PM",
+        "tuesday": "8:00 AM - 5:00 PM",
+        "wednesday": "8:00 AM - 5:00 PM",
+        "thursday": "8:00 AM - 5:00 PM",
+        "friday": "8:00 AM - 5:00 PM",
+        "saturday": null,
+        "sunday": null
+      }
+    },
+    {
+      "id": "idealville-housing",
+      "name": "Housing & Community Services",
+      "jurisdiction_id": "idealville",
+      "type": "department",
+      "description": "Rental assistance, affordable housing and neighborhood programs",
+      "website": "https://idealville.org/departments/housing",
+      "phone": "(555) 555-0113",
+      "email": "housing@idealville.org",
+      "address": {
+        "street": "40 Orchard Street",
+        "city": "Idealville",
+        "state": "EX",
+        "zip": "00001"
+      },
+      "hours": {
+        "monday": "8:00 AM - 5:00 PM",
+        "tuesday": "8:00 AM - 5:00 PM",
+        "wednesday": "8:00 AM - 5:00 PM",
+        "thursday": "8:00 AM - 5:00 PM",
+        "friday": "8:00 AM - 5:00 PM",
+        "saturday": null,
+        "sunday": null
+      }
+    },
+    {
+      "id": "idealville-human-resources",
+      "name": "Human Resources",
+      "jurisdiction_id": "idealville",
+      "type": "department",
+      "description": "City jobs, hiring and employee services",
+      "website": "https://idealville.org/departments/human-resources",
+      "phone": "(555) 555-0114",
+      "email": "jobs@idealville.org",
+      "address": {
+        "street": "100 Main Street",
+        "city": "Idealville",
+        "state": "EX",
+        "zip": "00001"
+      },
+      "hours": {
+        "monday": "8:00 AM - 5:00 PM",
+        "tuesday": "8:00 AM - 5:00 PM",
+        "wednesday": "8:00 AM - 5:00 PM",
+        "thursday": "8:00 AM - 5:00 PM",
+        "friday": "8:00 AM - 5:00 PM",
+        "saturday": null,
+        "sunday": null
+      }
+    },
+    {
+      "id": "idealville-utilities",
+      "name": "Utilities",
+      "jurisdiction_id": "idealville",
+      "type": "department",
+      "description": "Drinking water, sewer service and utility billing",
+      "website": "https://idealville.org/departments/utilities",
+      "phone": "(555) 555-0115",
+      "email": "utilities@idealville.org",
+      "address": {
+        "street": "220 Infrastructure Way",
         "city": "Idealville",
         "state": "EX",
         "zip": "00001"
@@ -233,7 +392,7 @@
       "agency_id": "idealville-city-clerk",
       "category": "permits_licenses",
       "description": "Apply for or renew a business license to operate in Idealville",
-      "url": "https://idealville.org/services/business-license/",
+      "url": "https://idealville.org/services/business-license",
       "fees": "$75 annual fee",
       "eligibility": "Any business operating within Idealville city limits",
       "documents_required": [
@@ -250,7 +409,7 @@
       "agency_id": "idealville-city-clerk",
       "category": "records_documents",
       "description": "Request copies of public records",
-      "url": "https://idealville.org/services/records-request/",
+      "url": "https://idealville.org/services/records-request",
       "fees": "$0.25 per page for copies",
       "eligibility": "Any person",
       "processing_time": "5-10 business days",
@@ -262,7 +421,7 @@
       "agency_id": "idealville-city-clerk",
       "category": "elections_voting",
       "description": "Register to vote in local elections",
-      "url": "https://idealville.org/services/voter-registration/",
+      "url": "https://idealville.org/services/voter-registration",
       "fees": "Free",
       "eligibility": "U.S. citizens 18 years or older residing in Idealville",
       "documents_required": [
@@ -278,7 +437,7 @@
       "agency_id": "idealville-public-works",
       "category": "transportation",
       "description": "Report a pothole on a city street for repair",
-      "url": "https://idealville.org/services/pothole-report/",
+      "url": "https://idealville.org/services/pothole-report",
       "fees": "Free",
       "eligibility": "Anyone",
       "processing_time": "7-14 days for repair",
@@ -287,10 +446,10 @@
     {
       "id": "idealville-water-service",
       "name": "Water Service Start/Stop",
-      "agency_id": "idealville-public-works",
+      "agency_id": "idealville-utilities",
       "category": "utilities",
       "description": "Start or stop water service at your address",
-      "url": "https://idealville.org/services/water-service/",
+      "url": "https://idealville.org/services/water-service",
       "fees": "$25 service connection fee",
       "eligibility": "Property owners and tenants within city water service area",
       "documents_required": [
@@ -306,7 +465,7 @@
       "agency_id": "idealville-public-works",
       "category": "utilities",
       "description": "Report a broken or flickering street light",
-      "url": "https://idealville.org/services/streetlight-outage/",
+      "url": "https://idealville.org/services/streetlight-outage",
       "fees": "Free",
       "processing_time": "5-7 business days",
       "online_available": true
@@ -317,7 +476,7 @@
       "agency_id": "idealville-parks-recreation",
       "category": "recreation",
       "description": "Rent park pavilions, community rooms, and athletic fields",
-      "url": "https://idealville.org/services/facility-rental/",
+      "url": "https://idealville.org/services/facility-rental",
       "fees": "$50-$200 depending on facility",
       "eligibility": "Residents and non-residents",
       "processing_time": "Subject to availability",
@@ -329,7 +488,7 @@
       "agency_id": "idealville-parks-recreation",
       "category": "recreation",
       "description": "Register for sports leagues, classes, and activities",
-      "url": "https://idealville.org/services/program-registration/",
+      "url": "https://idealville.org/services/program-registration",
       "fees": "Varies by program",
       "eligibility": "All ages",
       "online_available": true
@@ -337,10 +496,10 @@
     {
       "id": "idealville-building-permit",
       "name": "Building Permit",
-      "agency_id": "idealville-planning",
+      "agency_id": "idealville-community-development",
       "category": "permits_licenses",
       "description": "Apply for permits for construction, renovation, or demolition",
-      "url": "https://idealville.org/services/building-permit/",
+      "url": "https://idealville.org/services/building-permit",
       "fees": "Based on project valuation",
       "documents_required": [
         "Site plan",
@@ -356,9 +515,107 @@
       "agency_id": "idealville-finance",
       "category": "payments_taxes",
       "description": "Pay property taxes online or in person",
-      "url": "https://idealville.org/services/tax-payment/",
+      "url": "https://idealville.org/services/tax-payment",
       "fees": "No fee for online payment",
       "eligibility": "Property owners",
+      "online_available": true
+    },
+    {
+      "id": "idealville-utility-bill",
+      "name": "Pay a Water and Sewer Bill",
+      "agency_id": "idealville-utilities",
+      "category": "utilities",
+      "description": "Pay your city water and sewer bill, or set up automatic payments",
+      "url": "https://idealville.org/services/utility-bill",
+      "fees": "No fee for bank payments; 2.5% for card payments",
+      "eligibility": "Anyone with an Idealville utility account",
+      "documents_required": [
+        "Utility account number",
+        "Service address"
+      ],
+      "processing_time": "Payments post within 1 business day",
+      "online_available": true
+    },
+    {
+      "id": "idealville-rental-assistance",
+      "name": "Apply for Rental Assistance",
+      "agency_id": "idealville-housing",
+      "category": "housing",
+      "description": "Apply for help paying rent through the city's housing voucher program",
+      "url": "https://idealville.org/services/rental-assistance",
+      "fees": "No fee",
+      "eligibility": "Households that meet the program's income limits",
+      "documents_required": [
+        "Photo identification for each adult",
+        "Proof of household income",
+        "Current lease, if you have one"
+      ],
+      "processing_time": "Applications are reviewed within 30 days; the waiting list varies",
+      "online_available": true
+    },
+    {
+      "id": "idealville-police-report",
+      "name": "Request a Police Report",
+      "agency_id": "idealville-police",
+      "category": "public_safety",
+      "description": "Request a copy of a police report for a collision, theft or other incident",
+      "url": "https://idealville.org/services/police-report",
+      "fees": "$15 per report; no fee for victims of some crimes",
+      "eligibility": "People named in the report, their insurers and their legal representatives",
+      "documents_required": [
+        "Photo identification",
+        "Report number, or the date and location of the incident"
+      ],
+      "processing_time": "5-10 business days",
+      "online_available": true
+    },
+    {
+      "id": "idealville-fire-inspection",
+      "name": "Schedule a Fire Safety Inspection",
+      "agency_id": "idealville-fire",
+      "category": "public_safety",
+      "description": "Schedule the fire and life safety inspection a business or event needs",
+      "url": "https://idealville.org/services/fire-inspection",
+      "fees": "$120 for a standard business inspection",
+      "eligibility": "Businesses, property managers and event organizers in Idealville",
+      "documents_required": [
+        "Business license number",
+        "Site address and contact person"
+      ],
+      "processing_time": "Inspections are scheduled within 10 business days",
+      "online_available": true
+    },
+    {
+      "id": "idealville-city-jobs",
+      "name": "Apply for a City Job",
+      "agency_id": "idealville-human-resources",
+      "category": "employment",
+      "description": "See open positions with the City of Idealville and apply online",
+      "url": "https://idealville.org/services/city-jobs",
+      "fees": "No fee",
+      "eligibility": "Anyone who meets the requirements listed for the position",
+      "documents_required": [
+        "Completed application",
+        "Resume",
+        "Licenses or certificates the position lists"
+      ],
+      "processing_time": "Applicants hear back within 3 weeks of the closing date",
+      "online_available": true
+    },
+    {
+      "id": "idealville-open-a-business",
+      "name": "Get Help Opening a Business",
+      "agency_id": "idealville-economic-development",
+      "category": "business",
+      "description": "Meet with a business liaison who walks you through sites, permits and licenses",
+      "url": "https://idealville.org/services/open-a-business",
+      "fees": "No fee",
+      "eligibility": "Anyone starting, moving or expanding a business in Idealville",
+      "documents_required": [
+        "A short description of your business",
+        "The address you are considering, if you have one"
+      ],
+      "processing_time": "A liaison responds within 2 business days",
       "online_available": true
     }
   ],
@@ -387,7 +644,7 @@
     {
       "id": "idealville-council-park",
       "name": "Lisa Park",
-      "title": "Council Member - District 2",
+      "title": "Vice Mayor, Council Member - District 2",
       "agency_id": "idealville-city-council",
       "type": "elected",
       "email": "lpark@idealville.org",
@@ -407,7 +664,7 @@
     {
       "id": "idealville-council-chen",
       "name": "Amanda Chen",
-      "title": "Council Member - At Large",
+      "title": "Council Member - District 4",
       "agency_id": "idealville-city-council",
       "type": "elected",
       "email": "achen@idealville.org",
@@ -415,19 +672,39 @@
       "term_end": "2028-01-01"
     },
     {
+      "id": "idealville-council-natarajan",
+      "name": "Priya Natarajan",
+      "title": "Council Member - District 5",
+      "agency_id": "idealville-city-council",
+      "type": "elected",
+      "email": "pnatarajan@idealville.org",
+      "term_start": "2026-01-01",
+      "term_end": "2030-01-01"
+    },
+    {
+      "id": "idealville-council-okafor",
+      "name": "Samuel Okafor",
+      "title": "Council Member - District 6",
+      "agency_id": "idealville-city-council",
+      "type": "elected",
+      "email": "sokafor@idealville.org",
+      "term_start": "2026-01-01",
+      "term_end": "2030-01-01"
+    },
+    {
       "id": "idealville-manager-foster",
       "name": "Dr. William Foster",
       "title": "City Manager",
-      "agency_id": "idealville-city-council",
+      "agency_id": "idealville-city-manager",
       "type": "appointed",
       "email": "manager@idealville.org",
-      "phone": "(555) 555-0100"
+      "phone": "(555) 555-0111"
     },
     {
       "id": "idealville-attorney-walsh",
       "name": "Jennifer Walsh",
       "title": "City Attorney",
-      "agency_id": "idealville-city-council",
+      "agency_id": "idealville-city-attorney",
       "type": "appointed",
       "email": "attorney@idealville.org",
       "phone": "(555) 555-0110"
@@ -478,10 +755,10 @@
       "phone": "(555) 555-0105"
     },
     {
-      "id": "idealville-planning-martinez",
+      "id": "idealville-community-development-martinez",
       "name": "David Martinez",
-      "title": "Director of Planning & Zoning",
-      "agency_id": "idealville-planning",
+      "title": "Director of Community Development",
+      "agency_id": "idealville-community-development",
       "type": "appointed",
       "email": "dmartinez@idealville.org",
       "phone": "(555) 555-0106"
@@ -494,6 +771,42 @@
       "type": "appointed",
       "email": "sthompson@idealville.org",
       "phone": "(555) 555-0107"
+    },
+    {
+      "id": "idealville-economic-development-fairweather",
+      "name": "Naomi Fairweather",
+      "title": "Director of Economic Development",
+      "agency_id": "idealville-economic-development",
+      "type": "appointed",
+      "email": "nfairweather@idealville.org",
+      "phone": "(555) 555-0112"
+    },
+    {
+      "id": "idealville-housing-mendoza",
+      "name": "Carlos Mendoza",
+      "title": "Director of Housing & Community Services",
+      "agency_id": "idealville-housing",
+      "type": "appointed",
+      "email": "cmendoza@idealville.org",
+      "phone": "(555) 555-0113"
+    },
+    {
+      "id": "idealville-human-resources-tanaka",
+      "name": "Gregory Tanaka",
+      "title": "Director of Human Resources",
+      "agency_id": "idealville-human-resources",
+      "type": "appointed",
+      "email": "gtanaka@idealville.org",
+      "phone": "(555) 555-0114"
+    },
+    {
+      "id": "idealville-utilities-lindqvist",
+      "name": "Hannah Lindqvist",
+      "title": "Director of Utilities",
+      "agency_id": "idealville-utilities",
+      "type": "appointed",
+      "email": "hlindqvist@idealville.org",
+      "phone": "(555) 555-0115"
     }
   ]
 }

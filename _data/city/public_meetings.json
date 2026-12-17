@@ -22,7 +22,7 @@
       "meeting_url": "https://idealville.org/calendar#zoning-appeals-board",
       "source": "idealville-demo",
       "aasm_state": "active",
-      "agency_external_id": "idealville-planning",
+      "agency_external_id": "idealville-community-development",
       "jurisdiction_id": "idealville",
       "positions": [
         {
@@ -62,12 +62,12 @@
       "charter": "Idealville Code, Chapter 18",
       "term_length": "4 years",
       "term_limits": "Two consecutive terms",
-      "meeting_schedule": "Second and fourth Tuesday of each month at 6:30 PM",
+      "meeting_schedule": "First and third Tuesday of each month at 6:30 PM",
       "url": "https://idealville.org/government/planning-commission",
       "meeting_url": "https://idealville.org/calendar#planning-commission",
       "source": "idealville-demo",
       "aasm_state": "active",
-      "agency_external_id": "idealville-planning",
+      "agency_external_id": "idealville-community-development",
       "jurisdiction_id": "idealville",
       "positions": [
         {
@@ -122,7 +122,7 @@
       "meeting_url": "https://idealville.org/calendar#historic-preservation-commission",
       "source": "idealville-demo",
       "aasm_state": "active",
-      "agency_external_id": "idealville-planning",
+      "agency_external_id": "idealville-community-development",
       "jurisdiction_id": "idealville",
       "positions": [
         {
@@ -248,7 +248,7 @@
         "meeting_url": "https://idealville.org/calendar#zoning-appeals-board",
         "source": "idealville-demo",
         "aasm_state": "active",
-        "agency_external_id": "idealville-planning",
+        "agency_external_id": "idealville-community-development",
         "jurisdiction_id": "idealville",
         "positions": [
           {
@@ -503,12 +503,12 @@
         "charter": "Idealville Code, Chapter 18",
         "term_length": "4 years",
         "term_limits": "Two consecutive terms",
-        "meeting_schedule": "Second and fourth Tuesday of each month at 6:30 PM",
+        "meeting_schedule": "First and third Tuesday of each month at 6:30 PM",
         "url": "https://idealville.org/government/planning-commission",
         "meeting_url": "https://idealville.org/calendar#planning-commission",
         "source": "idealville-demo",
         "aasm_state": "active",
-        "agency_external_id": "idealville-planning",
+        "agency_external_id": "idealville-community-development",
         "jurisdiction_id": "idealville",
         "positions": [
           {
@@ -803,7 +803,7 @@
         "meeting_url": "https://idealville.org/calendar#historic-preservation-commission",
         "source": "idealville-demo",
         "aasm_state": "active",
-        "agency_external_id": "idealville-planning",
+        "agency_external_id": "idealville-community-development",
         "jurisdiction_id": "idealville",
         "positions": [
           {
@@ -1458,7 +1458,7 @@
         "meeting_url": "https://idealville.org/calendar#zoning-appeals-board",
         "source": "idealville-demo",
         "aasm_state": "active",
-        "agency_external_id": "idealville-planning",
+        "agency_external_id": "idealville-community-development",
         "jurisdiction_id": "idealville",
         "positions": [
           {
@@ -1813,12 +1813,12 @@
         "charter": "Idealville Code, Chapter 18",
         "term_length": "4 years",
         "term_limits": "Two consecutive terms",
-        "meeting_schedule": "Second and fourth Tuesday of each month at 6:30 PM",
+        "meeting_schedule": "First and third Tuesday of each month at 6:30 PM",
         "url": "https://idealville.org/government/planning-commission",
         "meeting_url": "https://idealville.org/calendar#planning-commission",
         "source": "idealville-demo",
         "aasm_state": "active",
-        "agency_external_id": "idealville-planning",
+        "agency_external_id": "idealville-community-development",
         "jurisdiction_id": "idealville",
         "positions": [
           {
@@ -2213,7 +2213,7 @@
         "meeting_url": "https://idealville.org/calendar#historic-preservation-commission",
         "source": "idealville-demo",
         "aasm_state": "active",
-        "agency_external_id": "idealville-planning",
+        "agency_external_id": "idealville-community-development",
         "jurisdiction_id": "idealville",
         "positions": [
           {
@@ -2768,7 +2768,7 @@
         "meeting_url": "https://idealville.org/calendar#zoning-appeals-board",
         "source": "idealville-demo",
         "aasm_state": "active",
-        "agency_external_id": "idealville-planning",
+        "agency_external_id": "idealville-community-development",
         "jurisdiction_id": "idealville",
         "positions": [
           {
@@ -3073,12 +3073,12 @@
         "charter": "Idealville Code, Chapter 18",
         "term_length": "4 years",
         "term_limits": "Two consecutive terms",
-        "meeting_schedule": "Second and fourth Tuesday of each month at 6:30 PM",
+        "meeting_schedule": "First and third Tuesday of each month at 6:30 PM",
         "url": "https://idealville.org/government/planning-commission",
         "meeting_url": "https://idealville.org/calendar#planning-commission",
         "source": "idealville-demo",
         "aasm_state": "active",
-        "agency_external_id": "idealville-planning",
+        "agency_external_id": "idealville-community-development",
         "jurisdiction_id": "idealville",
         "positions": [
           {

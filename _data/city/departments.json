@@ -113,13 +113,13 @@
     }
   },
   {
-    "id": "idealville-planning",
-    "slug": "planning",
-    "name": "Planning & Zoning",
+    "id": "idealville-community-development",
+    "slug": "community-development",
+    "name": "Community Development",
     "type": "department",
-    "description": "Permits, land use, and inspections",
+    "description": "Planning, zoning, building permits and inspections",
     "phone": "(555) 555-0106",
-    "email": "planning@idealville.org",
+    "email": "communitydevelopment@idealville.org",
     "address": {
       "street": "100 Main Street",
       "city": "Idealville",
@@ -142,6 +142,126 @@
     "email": "finance@idealville.org",
     "address": {
       "street": "100 Main Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-city-manager",
+    "slug": "city-manager",
+    "name": "City Manager's Office",
+    "type": "department",
+    "description": "Carries out the Council's direction and leads the city's departments",
+    "phone": "(555) 555-0111",
+    "email": "citymanager@idealville.org",
+    "address": {
+      "street": "100 Main Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-city-attorney",
+    "slug": "city-attorney",
+    "name": "City Attorney's Office",
+    "type": "department",
+    "description": "Legal advice to the Council and city departments",
+    "phone": "(555) 555-0110",
+    "email": "attorney@idealville.org",
+    "address": {
+      "street": "100 Main Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-economic-development",
+    "slug": "economic-development",
+    "name": "Economic Development",
+    "type": "department",
+    "description": "Helps businesses open, grow and stay in Idealville",
+    "phone": "(555) 555-0112",
+    "email": "business@idealville.org",
+    "address": {
+      "street": "100 Main Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-housing",
+    "slug": "housing",
+    "name": "Housing & Community Services",
+    "type": "department",
+    "description": "Rental assistance, affordable housing and neighborhood programs",
+    "phone": "(555) 555-0113",
+    "email": "housing@idealville.org",
+    "address": {
+      "street": "40 Orchard Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-human-resources",
+    "slug": "human-resources",
+    "name": "Human Resources",
+    "type": "department",
+    "description": "City jobs, hiring and employee services",
+    "phone": "(555) 555-0114",
+    "email": "jobs@idealville.org",
+    "address": {
+      "street": "100 Main Street",
+      "city": "Idealville",
+      "state": "EX",
+      "zip": "00001"
+    },
+    "hours": {
+      "weekday": "8:00 AM - 5:00 PM",
+      "saturday": null,
+      "sunday": null
+    }
+  },
+  {
+    "id": "idealville-utilities",
+    "slug": "utilities",
+    "name": "Utilities",
+    "type": "department",
+    "description": "Drinking water, sewer service and utility billing",
+    "phone": "(555) 555-0115",
+    "email": "utilities@idealville.org",
+    "address": {
+      "street": "220 Infrastructure Way",
       "city": "Idealville",
       "state": "EX",
       "zip": "00001"

@@ -139,6 +139,54 @@ if (Array.isArray(departments)) {
   });
 }
 
+// Every service and official belongs to an agency on file, and every department is one.
+if (civic && Array.isArray(civic.agencies)) {
+  const agencyIds = new Set(civic.agencies.map((agency) => agency.id));
+  for (const kind of ["services", "officials"]) {
+    (Array.isArray(civic[kind]) ? civic[kind] : []).forEach((record, index) => {
+      if (!agencyIds.has(record.agency_id)) {
+        errors.push(`civic.json ${kind}[${index}].agency_id: no agency ${record.agency_id}`);
+      }
+    });
+  }
+  (Array.isArray(departments) ? departments : []).forEach((department, index) => {
+    if (!agencyIds.has(department.id)) {
+      errors.push(`departments.json[${index}].id: no agency ${department.id} in civic.json`);
+    }
+  });
+}
+
+// A city generated from the template carries none of the example city's names, ids or codes.
+// Files about the product itself may name it.
+const exampleCityId = "modular-city";
+const productFiles = new Set(["stack_comparison.json", "ui_components.json"]);
+const exampleCityMarks = [/modular[ -]city/i, /modularcity\.org/i, /\bMC311-/, /\bMC-MTG-/];
+if (civic?.jurisdiction?.id && civic.jurisdiction.id !== exampleCityId) {
+  for (const filename of cityDataFiles) {
+    if (productFiles.has(filename)) continue;
+    const text = fs.readFileSync(path.join(cityDataDir, filename), "utf8");
+    for (const mark of exampleCityMarks) {
+      const found = text.match(mark);
+      if (found) errors.push(`${filename}: names the example city ("${found[0]}")`);
+    }
+  }
+}
+
+// A sample city's phone numbers stay in the range reserved for fiction: 555-0100 to 555-0199.
+if (civic?.jurisdiction?.sample === true) {
+  const anyPhone = /\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/g;
+  const fictionalPhone = /^\(555\) 555-01\d\d$/;
+  for (const filename of cityDataFiles) {
+    if (productFiles.has(filename)) continue;
+    const text = fs.readFileSync(path.join(cityDataDir, filename), "utf8");
+    for (const phone of new Set(text.match(anyPhone) ?? [])) {
+      if (!fictionalPhone.test(phone)) {
+        errors.push(`${filename}: phone ${phone} is outside (555) 555-0100 to (555) 555-0199`);
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error("City data validation failed:");
   for (const error of errors) console.error(`- ${error}`);
