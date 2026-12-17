@@ -1,7 +1,8 @@
 {
-  "name": "modular-city",
+  "name": "idealville",
   "version": "1.0.0",
-  "description": "A data-driven example website for public agencies and nonprofits",
+  "private": true,
+  "description": "The city website of Idealville, Civic Studio's sample city, generated from Modular City",
   "dependencies": {
     "@tailwindcss/cli": "^4.1.0"
   },
@@ -13,14 +14,7 @@
     "test:data": "node scripts/validate_city_data.mjs",
     "test": "npm run setup:data && npm run test:data && bundle exec rake a11y"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/civicstudio/modular-city.git"
-  },
   "author": "ryanwold.net",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/civicstudio/modular-city/issues"
-  },
-  "homepage": "https://modularcity.org"
+  "license": "MIT",
+  "homepage": "https://idealville.org"
 }

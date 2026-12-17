@@ -1,55 +1,36 @@
-# Modular City
+# Idealville
 
-Modular City is a working, data-driven example website for public agencies and
-nonprofits. It uses Jekyll, JSON data files, Tailwind CSS, and GitHub Pages.
+Idealville is a sample city, not a real government.
+Civic Studio runs it to show its products working: a city website, park feedback and 311, public meetings and agendas.
+This repository is the city website, served at <https://idealville.org> once it is live.
 
-## Run the example in five minutes
+It is generated from [Modular City](https://modularcity.org), a data-driven website for public agencies built on Jekyll, JSON data files, Tailwind CSS and GitHub Pages.
+Its officials, phone numbers, street addresses and email addresses are invented, and every page says so.
 
-Prerequisites: Ruby 4.0 or newer with Bundler and Node.js 22 with npm. The repository's
-`.ruby-version` and `.node-version` files work with common version managers.
+Work is planned in [`PLAN.md`](PLAN.md).
+
+## Run it
+
+Prerequisites: Ruby 4.0 or newer with Bundler, and Node.js 22 with npm.
+The repository's `.ruby-version` and `.node-version` files work with common version managers.
 
 ```sh
-git clone https://github.com/civicstudio/modular-city.git
-cd modular-city
 bin/setup
 bin/dev
 ```
 
-Visit <http://127.0.0.1:4000/>. The development server rebuilds the site and
-refreshes the browser when a page or city data file changes.
+Visit <http://127.0.0.1:4000/>.
+The development server rebuilds the site and refreshes the browser when a page or city data file changes.
 
-## Try the city-data editing loop
+## Where the city lives
 
-1. Open `_data/city/services.json`.
-2. Change the `name` of a service.
-3. Save the file.
-4. Refresh <http://127.0.0.1:4000/services.html> if LiveReload has not already
-   refreshed it.
+- `_config.yml` names the city and says it is a sample (`sample_city`).
+- `_data/city/*.json` is Idealville's data: its departments, services, officials, meetings and calendar.
+- `_data/*.json` is the template's example city, kept so that changes from Modular City merge cleanly.
+  `bin/setup` copies an example file only where the city has none, and never overwrites city data.
 
-The services index and the generated service detail page use that working copy.
+Change a service name in `_data/city/services.json`, save, and the services index and that service's page follow.
 Run `npm run test:data` at any time for a quick JSON and relationship check.
-
-## Example data and city data
-
-The boundary is intentional:
-
-- `_data/*.json` contains upstream-owned fictional example data.
-- `_data/city/*.json` contains the agency's working data.
-- `bin/setup` copies only missing example files. It never overwrites city data.
-- `_data/city/` is ignored in this upstream repository, so pulling upstream
-  changes does not replace or conflict with a city's records.
-
-For experiments, leaving the working data ignored is convenient. For a real
-public website, preserve the Git review and audit trail by committing it in the
-agency's fork once:
-
-```sh
-git add -f _data/city
-git commit -m "Add our city data"
-```
-
-Upstream does not own paths beneath `_data/city/`, so later upstream updates can
-change the application or the examples without changing the agency's content.
 
 ## Commands
 
@@ -58,8 +39,19 @@ bin/setup                 # Copy missing data, install dependencies, build CSS
 bin/setup --data-only     # Copy missing example data without installing packages
 bin/dev                   # Validate data and run Jekyll with LiveReload
 npm run test:data         # Validate the required JSON files and service IDs
-npm test                  # Run data and accessibility checks
+bundle exec jekyll build && bundle exec rspec   # Build, then run the page, sample-notice and WCAG AAA specs
 ```
 
-The generated site is written to `_site/` and is deployed from `main` by the
-GitHub Pages workflow.
+The specs serve the built site themselves, on their own port.
+`npm test` runs the same checks behind a server on port 4000.
+
+The generated site is written to `_site/` and is deployed from `main` by the GitHub Pages workflow.
+
+## License
+
+Idealville's code, markup and components are open source under the [MIT License](LICENSE), copyright Civic Studio LLC.
+Fork it, adapt it, and run your own city on it.
+
+- The Public Sans typeface in `assets/fonts/` is licensed under the SIL Open Font License 1.1; its text is in [`assets/fonts/PublicSans-LICENSE.md`](assets/fonts/PublicSans-LICENSE.md).
+- The datasets the site publishes carry the Creative Commons CC0 1.0 dedication named in their catalog, `data.json`.
+- Idealville is fictional: its officials, phone numbers and addresses belong to no real person or office.
