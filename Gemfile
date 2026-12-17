@@ -5,6 +5,8 @@ ruby ">= 4.0"
 gem 'jekyll'
 gem 'jekyll-sitemap'
 gem 'jekyll-datapage-generator'
+# Ruby 4.0 no longer ships bigdecimal, and Liquid still requires it.
+gem 'bigdecimal'
 
 group :test do
   gem 'rspec'
