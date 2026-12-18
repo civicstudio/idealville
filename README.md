@@ -1,8 +1,8 @@
 # Idealville
 
 Idealville is a sample city, not a real government.
-Civic Studio runs it to show its products working: a city website, park feedback and 311, public meetings and agendas.
-This repository is the city website, served at <https://idealville.org> once it is live.
+This repository is its website, at <https://idealville.org>.
+Civic Studio runs it.
 
 It is generated from [Modular City](https://modularcity.org), a data-driven website for public agencies built on Jekyll, JSON data files, Tailwind CSS and GitHub Pages.
 Its officials, phone numbers, street addresses and email addresses are invented, and every page says so.

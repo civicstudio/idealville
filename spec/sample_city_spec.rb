@@ -39,8 +39,8 @@ RSpec.describe 'Sample city notice', type: :feature do
   it 'states on every built page that the city is a sample, and who runs it' do
     missing = built('html').reject do |path|
       notice = Nokogiri::HTML(read(path)).at_css('#sample-city-notice')
-      notice && squish(notice.text).include?(NOTICE) &&
-        squish(notice.text).include?("#{OPERATOR} runs it to show its products working.")
+      text = notice && squish(notice.text)
+      text&.include?(NOTICE) && text.include?(OPERATOR) && !text.include?('products working')
     end
 
     expect(missing).to be_empty, "Pages without the sample notice: #{missing.join(', ')}"

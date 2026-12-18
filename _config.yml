@@ -3,7 +3,7 @@ baseurl: ""
 data_dir: _data/city
 
 title: "Idealville"
-description: "The city website of Idealville, a sample city that Civic Studio runs to show its products working. Idealville is not a real government."
+description: "Find a service, a meeting, or a public record in Idealville, a sample city. Not a real government."
 
 # Set for a sample (fictional) city: every page then carries a sample notice in place of
 # the "official website" banner. Remove this block for a real agency.
