@@ -1,0 +1,11 @@
+department,fee,amount,unit
+City Clerk,Business license,75.00,per year
+City Clerk,Copy of a public record,0.10,per page
+Community Development,Building permit (residential alteration),185.00,base fee
+Community Development,Plan review,120.00,per hour
+Fire Department,Fire safety inspection (standard business),120.00,per inspection
+Parks & Recreation,Community Center room rental (resident),45.00,per hour
+Parks & Recreation,Athletic field rental (resident),30.00,per hour
+Police Department,Copy of a police report,15.00,per report
+Utilities,Water service connection,25.00,per connection
+Utilities,Late payment,10.00,per bill

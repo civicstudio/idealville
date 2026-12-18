@@ -1,0 +1,173 @@
+---
+layout: default
+title: "Contact"
+description: "City Hall's address, phone and hours, and how to reach each department."
+permalink: /contact/
+---
+{% assign contact = site.data.civic.jurisdiction.contact %}
+
+<main class="bg-white">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+      Contact {{ site.title }}
+    </h1>
+    <p class="mt-4 max-w-3xl text-lg text-gray-700">
+      Reach City Hall, or go straight to the department that handles what you need.
+    </p>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-3">
+      <section
+        class="rounded-lg border border-gray-200 p-6"
+        aria-labelledby="city-hall-heading"
+      >
+        <h2
+          id="city-hall-heading"
+          class="text-xl font-semibold text-gray-900"
+        >
+          City Hall
+        </h2>
+        <address class="mt-4 not-italic text-base text-gray-700">
+          {{ contact.address.street }}<br>
+          {{ contact.address.city }}, {{ contact.address.state }} {{ contact.address.zip }}
+        </address>
+        <p class="mt-4 text-base text-gray-700">
+          Phone:
+          <a
+            href="tel:+1{{ contact.phone | remove: '(' | remove: ')' | remove: '-' | remove: ' ' }}"
+            class="font-semibold text-primary-800 underline hover:text-primary-600"
+          >{{ contact.phone }}</a>
+        </p>
+        <p class="mt-1 text-base text-gray-700">
+          Email:
+          <a
+            href="mailto:{{ contact.email }}"
+            class="font-semibold text-primary-800 underline hover:text-primary-600"
+          >{{ contact.email }}</a>
+        </p>
+        <p class="mt-4 text-base text-gray-700">
+          {{ contact.hours | default: "Monday to Friday, 8:00 AM to 5:00 PM" }}.
+        </p>
+      </section>
+
+      <section
+        class="rounded-lg border border-gray-200 p-6"
+        aria-labelledby="report-heading"
+      >
+        <h2
+          id="report-heading"
+          class="text-xl font-semibold text-gray-900"
+        >
+          Report a problem
+        </h2>
+        <p class="mt-4 text-base text-gray-700">
+          Potholes, street lights, graffiti, missed trash and water leaks go to {{ site.title }} 311.
+          Each kind of request states how soon the city responds.
+        </p>
+        <p class="mt-4">
+          <a
+            href="/311/"
+            class="font-semibold text-primary-800 underline hover:text-primary-600"
+          >Open {{ site.title }} 311</a>
+        </p>
+      </section>
+
+      <section
+        class="rounded-lg border border-gray-200 p-6"
+        aria-labelledby="emergency-heading"
+      >
+        <h2
+          id="emergency-heading"
+          class="text-xl font-semibold text-gray-900"
+        >
+          In an emergency
+        </h2>
+        <p class="mt-4 text-base text-gray-700">
+          If someone is in danger, call 911.
+          This website and 311 are for requests that can wait for the next crew.
+        </p>
+        <p class="mt-4">
+          <a
+            href="/faq/"
+            class="font-semibold text-primary-800 underline hover:text-primary-600"
+          >Read common questions and answers</a>
+        </p>
+      </section>
+    </div>
+
+    <section class="mt-12">
+      <h2
+        id="directory-heading"
+        class="text-2xl font-bold text-gray-900"
+      >
+        Department directory
+      </h2>
+      <div
+        class="mt-6 overflow-x-auto"
+        tabindex="0"
+        role="region"
+        aria-labelledby="directory-heading"
+      >
+        <table class="min-w-full divide-y divide-gray-300 text-left text-base">
+          <thead>
+            <tr>
+              <th
+                scope="col"
+                class="py-3 pr-6 font-semibold text-gray-900"
+              >
+                Department
+              </th>
+              <th
+                scope="col"
+                class="py-3 pr-6 font-semibold text-gray-900"
+              >
+                What it handles
+              </th>
+              <th
+                scope="col"
+                class="py-3 pr-6 font-semibold text-gray-900"
+              >
+                Phone
+              </th>
+              <th
+                scope="col"
+                class="py-3 font-semibold text-gray-900"
+              >
+                Email
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            {% for dept in site.data.departments %}
+            <tr data-department="{{ dept.id }}">
+              <th
+                scope="row"
+                class="py-3 pr-6 font-semibold"
+              >
+                <a
+                  href="/departments/{{ dept.slug }}"
+                  class="text-primary-800 underline hover:text-primary-600"
+                >{{ dept.name }}</a>
+              </th>
+              <td class="py-3 pr-6 text-gray-700">
+                {{ dept.description }}
+              </td>
+              <td class="whitespace-nowrap py-3 pr-6">
+                <a
+                  href="tel:+1{{ dept.phone | remove: '(' | remove: ')' | remove: '-' | remove: ' ' }}"
+                  class="text-primary-800 underline hover:text-primary-600"
+                >{{ dept.phone }}</a>
+              </td>
+              <td class="py-3">
+                <a
+                  href="mailto:{{ dept.email }}"
+                  class="text-primary-800 underline hover:text-primary-600"
+                >{{ dept.email }}</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>

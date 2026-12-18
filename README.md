@@ -7,8 +7,6 @@ This repository is the city website, served at <https://idealville.org> once it 
 It is generated from [Modular City](https://modularcity.org), a data-driven website for public agencies built on Jekyll, JSON data files, Tailwind CSS and GitHub Pages.
 Its officials, phone numbers, street addresses and email addresses are invented, and every page says so.
 
-Work is planned in [`PLAN.md`](PLAN.md).
-
 ## Run it
 
 Prerequisites: Ruby 4.0 or newer with Bundler, and Node.js 22 with npm.

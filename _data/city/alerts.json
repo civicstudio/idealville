@@ -1,0 +1,28 @@
+[
+  {
+    "id": "holiday-hours-2026",
+    "level": "notice",
+    "active": true,
+    "title": "City offices close at noon on Thursday, December 24",
+    "message": "Offices reopen on Monday, December 28. Police, fire and water crews work as usual.",
+    "link": {
+      "text": "Contact the city",
+      "url": "/contact/"
+    },
+    "starts": "2026-12-17",
+    "expires": "2026-12-28"
+  },
+  {
+    "id": "boil-water-example",
+    "level": "emergency",
+    "active": false,
+    "title": "Boil water before drinking in District 3",
+    "message": "A main break lowered water pressure. Boil tap water for one minute before drinking until this notice is lifted.",
+    "link": {
+      "text": "Report a water leak",
+      "url": "/311/"
+    },
+    "starts": "2026-12-01",
+    "expires": "2026-12-03"
+  }
+]

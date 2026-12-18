@@ -1,0 +1,52 @@
+[
+  {
+    "id": "council-minutes-2025-01-14",
+    "title": "City Council minutes, January 14, 2025",
+    "type": "Minutes",
+    "department_id": "idealville-city-clerk",
+    "date": "2025-01-14",
+    "format": "TXT",
+    "url": "/ledger/examples/2025-01-14-city-council-minutes.txt",
+    "summary": "Adopted minutes of the regular Council meeting. This is the record used in the worked example on Check a City Record."
+  },
+  {
+    "id": "fee-schedule-2026-27",
+    "title": "Master fee schedule, fiscal year 2026-27",
+    "type": "Fees",
+    "department_id": "idealville-finance",
+    "date": "2026-07-01",
+    "format": "CSV",
+    "url": "/documents/fee-schedule-2026-27.csv",
+    "summary": "Every fee the city charges for licenses, permits, rentals, reports and utility connections."
+  },
+  {
+    "id": "budget-summary-2026-27",
+    "title": "Adopted budget summary, fiscal year 2026-27",
+    "type": "Budget",
+    "department_id": "idealville-finance",
+    "date": "2026-06-23",
+    "format": "CSV",
+    "url": "/documents/adopted-budget-summary-2026-27.csv",
+    "summary": "General fund and utility fund spending by department, as adopted by the City Council."
+  },
+  {
+    "id": "capital-plan-2027-2031",
+    "title": "Capital plan for streets and water mains, 2027 to 2031",
+    "type": "Plan",
+    "department_id": "idealville-public-works",
+    "date": "2026-11-10",
+    "format": "TXT",
+    "url": "/documents/capital-plan-streets-water-2027-2031.txt",
+    "summary": "The five-year schedule of street repaving and water main replacement, by district and year."
+  },
+  {
+    "id": "rfp-2027-001",
+    "title": "Request for proposals: street tree inventory and care plan",
+    "type": "Bid",
+    "department_id": "idealville-public-works",
+    "date": "2026-12-07",
+    "format": "TXT",
+    "url": "/documents/rfp-2027-001-street-tree-inventory.txt",
+    "summary": "Scope of work, schedule, and how proposals are scored."
+  }
+]

@@ -1,0 +1,79 @@
+---
+layout: default
+title: "Jobs"
+description: "Open positions with the city, with pay, requirements and closing dates."
+permalink: /jobs/
+---
+{% assign jobs = site.data.jobs | sort: "closes" %}
+
+<main class="bg-white">
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+      Jobs with the City of {{ site.title }}
+    </h1>
+    <p class="mt-4 max-w-3xl text-lg text-gray-700">
+      Every open position lists its pay, what it asks for and when it closes.
+      {% if site.sample_city %}
+      {{ site.title }} is a sample city, so these positions show how a posting reads and cannot be applied for.
+      {% endif %}
+    </p>
+
+    <ul
+      role="list"
+      class="mt-10 divide-y divide-gray-200 border-y border-gray-200"
+    >
+      {% for job in jobs %}
+      {% assign dept = site.data.departments | where: "id", job.department_id | first %}
+      <li
+        id="{{ job.id }}"
+        class="py-6"
+        data-job
+      >
+        <p class="text-sm font-bold uppercase tracking-wide text-gray-700">
+          {{ dept.name }} &middot; {{ job.employment_type }}
+        </p>
+        <h2 class="mt-1 text-xl font-semibold text-gray-900">
+          {{ job.title }}
+        </h2>
+        <p class="mt-2 text-base text-gray-700">
+          {{ job.summary }}
+        </p>
+        <dl class="mt-3 grid gap-x-8 gap-y-1 text-base sm:grid-cols-2">
+          <div class="flex gap-2">
+            <dt class="font-semibold text-gray-900">
+              Pay:
+            </dt>
+            <dd class="text-gray-700">
+              {{ job.salary }}
+            </dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="font-semibold text-gray-900">
+              Closes:
+            </dt>
+            <dd class="text-gray-700">
+              <time datetime="{{ job.closes }}">{{ job.closes | date: "%B %-d, %Y" }}</time>
+            </dd>
+          </div>
+        </dl>
+        <p class="mt-3 text-base font-semibold text-gray-900">
+          What it asks for
+        </p>
+        <ul class="mt-1 list-disc space-y-1 pl-6 text-base text-gray-700">
+          {% for requirement in job.requirements %}
+          <li>{{ requirement }}</li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="mt-8 text-base text-gray-700">
+      How hiring works, step by step:
+      <a
+        href="/services/city-jobs"
+        class="font-semibold text-primary-800 underline hover:text-primary-600"
+      >Apply for a city job</a>.
+    </p>
+  </div>
+</main>

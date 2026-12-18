@@ -1,0 +1,90 @@
+---
+layout: default
+title: "Questions and answers"
+description: "Answers to the questions residents ask the city most."
+permalink: /faq/
+---
+{% assign categories = site.data.faqs | map: "category" | uniq %}
+
+<main class="bg-white">
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+      Questions and answers
+    </h1>
+    <p class="mt-4 text-lg text-gray-700">
+      The questions residents ask most, each with the page that gets it done.
+    </p>
+
+    {% for category in categories %}
+    <section
+      class="mt-10"
+      aria-labelledby="faq-{{ category | slugify }}"
+    >
+      <h2
+        id="faq-{{ category | slugify }}"
+        class="text-2xl font-bold text-gray-900"
+      >
+        {{ category }}
+      </h2>
+      <dl class="mt-4 divide-y divide-gray-200 border-y border-gray-200">
+        {% for faq in site.data.faqs %}
+        {% if faq.category == category %}
+        <div
+          id="{{ faq.id }}"
+          class="py-5"
+          data-faq
+        >
+          <dt class="text-lg font-semibold text-gray-900">
+            {{ faq.question }}
+          </dt>
+          <dd class="mt-2 text-base text-gray-700">
+            <p>
+              {{ faq.answer }}
+            </p>
+            {% if faq.link %}
+            <p class="mt-2">
+              <a
+                href="{{ faq.link.url }}"
+                class="font-semibold text-primary-800 underline hover:text-primary-600"
+              >{{ faq.link.text }}</a>
+            </p>
+            {% endif %}
+          </dd>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </dl>
+    </section>
+    {% endfor %}
+
+    <p class="mt-10 text-base text-gray-700">
+      Did not find your answer?
+      <a
+        href="/contact/"
+        class="font-semibold text-primary-800 underline hover:text-primary-600"
+      >Contact the city</a> or <a
+        href="/search/"
+        class="font-semibold text-primary-800 underline hover:text-primary-600"
+      >search the site</a>.
+    </p>
+  </div>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for faq in site.data.faqs %}
+    {
+      "@type": "Question",
+      "name": {{ faq.question | jsonify }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ faq.answer | jsonify }}
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

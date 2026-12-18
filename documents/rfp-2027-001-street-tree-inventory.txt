@@ -1,0 +1,21 @@
+IDEALVILLE
+Request for proposals IV-RFP-2027-001
+Street tree inventory and care plan
+
+Idealville is a sample city run by Civic Studio. This request describes no real procurement, and no proposal will be received.
+
+POSTED      December 7, 2026
+QUESTIONS   Due January 8, 2027, by email to purchasing@idealville.org
+PROPOSALS   Due January 22, 2027, at 4:00 PM
+
+SCOPE OF WORK
+1. Count and map every tree in the public right of way.
+2. Record each tree's species, size and condition.
+3. Write a ten-year plan for pruning, removal and planting, with yearly costs.
+4. Deliver the inventory as open data, in a format the city can publish.
+
+HOW PROPOSALS ARE SCORED
+Approach and schedule        35 points
+Experience with similar work 30 points
+Cost                         25 points
+Data delivery                10 points

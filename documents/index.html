@@ -1,0 +1,63 @@
+---
+layout: default
+title: "Documents"
+description: "Budgets, fee schedules, plans, minutes and bid documents published by the city."
+permalink: /documents/
+---
+{% assign documents = site.data.documents | sort: "date" | reverse %}
+
+<main class="bg-white">
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+      Documents
+    </h1>
+    <p class="mt-4 max-w-3xl text-lg text-gray-700">
+      Budgets, fee schedules, plans, minutes and bid documents, newest first.
+      Every document opens without an account.
+    </p>
+
+    <ul
+      role="list"
+      class="mt-10 divide-y divide-gray-200 border-y border-gray-200"
+    >
+      {% for document in documents %}
+      {% assign dept = site.data.departments | where: "id", document.department_id | first %}
+      <li
+        id="{{ document.id }}"
+        class="py-6"
+        data-document
+      >
+        <p class="text-sm font-bold uppercase tracking-wide text-gray-700">
+          {{ document.type }}
+        </p>
+        <h2 class="mt-1 text-xl font-semibold">
+          <a
+            href="{{ document.url }}"
+            class="text-primary-800 underline hover:text-primary-600"
+          >{{ document.title }}</a>
+        </h2>
+        <p class="mt-2 text-base text-gray-700">
+          {{ document.summary }}
+        </p>
+        <p class="mt-2 text-sm text-gray-700">
+          <time datetime="{{ document.date }}">{{ document.date | date: "%B %-d, %Y" }}</time>
+          &middot; {{ dept.name }}
+          &middot; {{ document.format }} file
+        </p>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="mt-8 text-base text-gray-700">
+      Looking for a record that is not here?
+      <a
+        href="/services/public-records"
+        class="font-semibold text-primary-800 underline hover:text-primary-600"
+      >Request public records</a>.
+      Agendas and minutes of boards and commissions are under <a
+        href="/meetings/"
+        class="font-semibold text-primary-800 underline hover:text-primary-600"
+      >Meetings</a>.
+    </p>
+  </div>
+</main>

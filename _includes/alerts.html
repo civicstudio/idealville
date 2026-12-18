@@ -1,0 +1,48 @@
+{% comment %}
+  Site-wide alerts, switched on in _data/city/alerts.json.
+  An alert shows when it is active and today falls between its start and expiry dates.
+  The date check runs at build time, and again in the browser so an expired alert
+  disappears between builds.
+{% endcomment %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% for alert in site.data.alerts %}
+{% if alert.active and alert.starts <= today and alert.expires >= today %}
+{% case alert.level %}
+{% when "emergency" %}{% assign alert_class = "bg-secondary-800 text-white" %}{% assign alert_label = "Emergency" %}
+{% when "warning" %}{% assign alert_class = "bg-accent-200 text-gray-900" %}{% assign alert_label = "Warning" %}
+{% else %}{% assign alert_class = "bg-primary-800 text-white" %}{% assign alert_label = "Notice" %}
+{% endcase %}
+<section
+  class="{{ alert_class }}"
+  aria-label="{{ alert_label }}: {{ alert.title }}"
+  data-site-alert="{{ alert.id }}"
+  data-alert-level="{{ alert.level }}"
+  data-alert-expires="{{ alert.expires }}"
+>
+  <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 text-sm sm:px-6 lg:px-8">
+    <p class="font-bold">
+      {{ alert_label }}: {{ alert.title }}
+    </p>
+    <p>
+      {{ alert.message }}
+    </p>
+    {% if alert.link %}
+    <a
+      href="{{ alert.link.url }}"
+      class="font-semibold underline"
+    >
+      {{ alert.link.text }}
+    </a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+<script>
+  (function () {
+    var today = new Date().toISOString().slice(0, 10);
+    document.querySelectorAll("[data-site-alert]").forEach(function (alert) {
+      if (alert.dataset.alertExpires < today) alert.hidden = true;
+    });
+  })();
+</script>

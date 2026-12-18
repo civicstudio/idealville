@@ -61,7 +61,6 @@ jobs:
       - name: Build site
         run: bundle exec jekyll build
         env:
-          JEKYLL_PAT: ${{ secrets.JEKYLL_PAT }}
           JEKYLL_ENV: production
           NODE_ENV: production
 

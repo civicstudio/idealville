@@ -1,0 +1,54 @@
+---
+layout: null
+permalink: /search.json
+---
+{%- comment -%} The search index: one entry per thing a resident might look for. {%- endcomment -%}
+[
+  {%- for service in site.data.services -%}
+  {%- assign civic_service = site.data.civic.services | where: "id", service.civic_data_id | first -%}
+  { "type": "Service", "title": {{ service.name | jsonify }}, "url": "/services/{{ service.slug }}", "summary": {{ civic_service.description | jsonify }}, "keywords": {{ service.user_need.i_need_to | append: " " | append: civic_service.category | replace: "_", " " | jsonify }} },
+  {%- endfor -%}
+  {%- for dept in site.data.departments -%}
+  { "type": "Department", "title": {{ dept.name | jsonify }}, "url": "/departments/{{ dept.slug }}", "summary": {{ dept.description | jsonify }}, "keywords": {{ dept.facilities | join: " " | append: " " | append: dept.phone | jsonify }} },
+  {%- endfor -%}
+  {%- for request_type in site.data.request_types -%}
+  { "type": "311 request", "title": {{ request_type.service_name | jsonify }}, "url": "/311/", "summary": {{ request_type.description | jsonify }}, "keywords": {{ request_type.keywords | append: " " | append: request_type.department | jsonify }} },
+  {%- endfor -%}
+  {%- for faq in site.data.faqs -%}
+  { "type": "Question", "title": {{ faq.question | jsonify }}, "url": "/faq/#{{ faq.id }}", "summary": {{ faq.answer | jsonify }}, "keywords": {{ faq.category | jsonify }} },
+  {%- endfor -%}
+  {%- for document in site.data.documents -%}
+  { "type": "Document", "title": {{ document.title | jsonify }}, "url": "/documents/#{{ document.id }}", "summary": {{ document.summary | jsonify }}, "keywords": {{ document.type | jsonify }} },
+  {%- endfor -%}
+  {%- for bid in site.data.bids -%}
+  { "type": "Bid", "title": {{ bid.title | jsonify }}, "url": "/bids/#{{ bid.id }}", "summary": {{ bid.summary | jsonify }}, "keywords": {{ bid.id | append: " " | append: bid.type | append: " rfp bid procurement" | jsonify }} },
+  {%- endfor -%}
+  {%- for job in site.data.jobs -%}
+  { "type": "Job", "title": {{ job.title | jsonify }}, "url": "/jobs/#{{ job.id }}", "summary": {{ job.summary | jsonify }}, "keywords": {{ job.employment_type | append: " job career employment hiring" | jsonify }} },
+  {%- endfor -%}
+  {%- for official in site.data.civic.officials -%}
+  { "type": "Official", "title": {{ official.name | jsonify }}, "url": "/government", "summary": {{ official.title | jsonify }}, "keywords": "council mayor official" },
+  {%- endfor -%}
+  {%- for event in site.data.calendar.events -%}
+  { "type": "Event", "title": {{ event.title | jsonify }}, "url": "/calendar", "summary": {{ event.date | date: "%B %-d, %Y" | append: ". " | append: event.description | jsonify }}, "keywords": {{ event.location | jsonify }} },
+  {%- endfor -%}
+  {%- for post in site.posts -%}
+  { "type": "News", "title": {{ post.title | jsonify }}, "url": {{ post.url | jsonify }}, "summary": {{ post.excerpt | strip_html | strip_newlines | jsonify }}, "keywords": {{ post.content | strip_html | strip_newlines | truncatewords: 120, "" | jsonify }} },
+  {%- endfor -%}
+  {%- for component in site.components -%}
+  { "type": "Component", "title": {{ component.title | jsonify }}, "url": {{ component.url | jsonify }}, "summary": {{ component.summary | jsonify }}, "keywords": {{ component.category | append: " " | append: component.job.i_need_to | jsonify }} },
+  {%- endfor -%}
+  { "type": "Page", "title": "City services", "url": "/services", "summary": "Every service the city offers, by topic.", "keywords": "permits licenses payments utilities" },
+  { "type": "Page", "title": "Departments", "url": "/departments", "summary": "The city's departments and how to reach each one.", "keywords": "directory staff offices" },
+  { "type": "Page", "title": "Your government", "url": "/government", "summary": "The Mayor, the City Council and appointed officials.", "keywords": "council mayor districts elected" },
+  { "type": "Page", "title": "Calendar", "url": "/calendar", "summary": "Public meetings, community events and deadlines.", "keywords": "meetings events agenda" },
+  { "type": "Page", "title": "Meetings", "url": "/meetings/", "summary": "Agendas and minutes of boards and commissions.", "keywords": "agenda minutes commission board" },
+  { "type": "Page", "title": {{ site.title | append: " 311" | jsonify }}, "url": "/311/", "summary": "Report a problem and see how soon the city responds.", "keywords": "report issue request pothole graffiti" },
+  { "type": "Page", "title": "Contact the city", "url": "/contact/", "summary": "City Hall's address, phone, hours and every department's contact details.", "keywords": "phone email address hours directory" },
+  { "type": "Page", "title": "Questions and answers", "url": "/faq/", "summary": "Answers to the questions residents ask most.", "keywords": "faq help how do I" },
+  { "type": "Page", "title": "Documents", "url": "/documents/", "summary": "Budgets, fee schedules, plans, minutes and bid documents.", "keywords": "library records pdf download" },
+  { "type": "Page", "title": "Bids and proposals", "url": "/bids/", "summary": "Open and recent requests for bids, proposals and qualifications.", "keywords": "rfp procurement purchasing vendors contracts" },
+  { "type": "Page", "title": "Jobs", "url": "/jobs/", "summary": "Open positions with the city.", "keywords": "careers employment hiring work" },
+  { "type": "Page", "title": "Check a city record", "url": "/ledger/", "summary": "Check that a published city record is unchanged.", "keywords": "ledger verify fingerprint registry" },
+  { "type": "Page", "title": "Open data", "url": "/data.json", "summary": "The catalog of the city's open datasets.", "keywords": "data json api catalog" }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "IV-JOB-2026-031",
+    "title": "Utility Billing Specialist",
+    "department_id": "idealville-utilities",
+    "employment_type": "Full time",
+    "salary": "$58,400 to $71,000 a year",
+    "posted": "2026-12-01",
+    "closes": "2027-01-08",
+    "summary": "Answer customers' questions about their water and sewer accounts, post payments, and set up payment plans.",
+    "requirements": [
+      "Two years of customer service or accounting work",
+      "Comfort with spreadsheets and billing software"
+    ]
+  },
+  {
+    "id": "IV-JOB-2026-032",
+    "title": "Recreation Leader",
+    "department_id": "idealville-parks-recreation",
+    "employment_type": "Part time, seasonal",
+    "salary": "$19.50 to $23.00 an hour",
+    "posted": "2026-12-01",
+    "closes": "2027-01-15",
+    "summary": "Lead after-school and weekend programs for children and teens at the Community Center.",
+    "requirements": [
+      "Experience working with children or teens",
+      "First aid and CPR certification within 30 days of hire"
+    ]
+  },
+  {
+    "id": "IV-JOB-2026-033",
+    "title": "Maintenance Worker II, Streets",
+    "department_id": "idealville-public-works",
+    "employment_type": "Full time",
+    "salary": "$54,900 to $66,700 a year",
+    "posted": "2026-12-08",
+    "closes": "2027-01-15",
+    "summary": "Repair potholes, sidewalks and signs, and respond to 311 requests as part of a street crew.",
+    "requirements": [
+      "One year of construction or maintenance work",
+      "A Class C driver's license; Class B within six months"
+    ]
+  },
+  {
+    "id": "IV-JOB-2026-034",
+    "title": "Associate Planner",
+    "department_id": "idealville-community-development",
+    "employment_type": "Full time",
+    "salary": "$78,200 to $95,100 a year",
+    "posted": "2026-12-10",
+    "closes": "2027-01-22",
+    "summary": "Review development applications, answer questions at the permit counter, and present projects to the Planning Commission.",
+    "requirements": [
+      "A bachelor's degree in planning or a related field",
+      "Two years of planning experience"
+    ]
+  }
+]

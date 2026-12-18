@@ -1,0 +1,92 @@
+[
+  {
+    "id": "pay-water-bill",
+    "category": "Bills and payments",
+    "question": "How do I pay my water and sewer bill?",
+    "answer": "Pay online, by mail, or in person at City Hall. You need the account number printed on your bill. Bank payments carry no fee.",
+    "link": {
+      "text": "Pay a water and sewer bill",
+      "url": "/services/utility-bill"
+    }
+  },
+  {
+    "id": "start-water",
+    "category": "Bills and payments",
+    "question": "I am moving. How do I start or stop water service?",
+    "answer": "Send your request at least two business days before the date you need. Bring proof of identity and your lease or deed.",
+    "link": {
+      "text": "Start or stop water service",
+      "url": "/services/water-service"
+    }
+  },
+  {
+    "id": "report-pothole",
+    "category": "Streets and neighborhoods",
+    "question": "How do I report a pothole or a street light that is out?",
+    "answer": "Use Idealville 311. Give the nearest address or intersection, and add a photo if you can. A pothole is inspected within 3 business days.",
+    "link": {
+      "text": "Open Idealville 311",
+      "url": "/311/"
+    }
+  },
+  {
+    "id": "trash-day",
+    "category": "Streets and neighborhoods",
+    "question": "My trash was not picked up. What should I do?",
+    "answer": "Leave your carts at the curb and report the missed pickup through Idealville 311 by the end of the next business day.",
+    "link": {
+      "text": "Open Idealville 311",
+      "url": "/311/"
+    }
+  },
+  {
+    "id": "building-permit",
+    "category": "Building and business",
+    "question": "Do I need a permit for my project?",
+    "answer": "Most structural, electrical, plumbing and mechanical work needs a permit. Painting, flooring and small repairs usually do not. Community Development will tell you before you start.",
+    "link": {
+      "text": "Apply for a building permit",
+      "url": "/services/building-permit"
+    }
+  },
+  {
+    "id": "open-business",
+    "category": "Building and business",
+    "question": "What do I need to open a business in Idealville?",
+    "answer": "A business license, and for many businesses a fire safety inspection and a building permit. A business liaison gives you one checklist for all of them.",
+    "link": {
+      "text": "Get help opening a business",
+      "url": "/services/open-a-business"
+    }
+  },
+  {
+    "id": "council-meetings",
+    "category": "Your government",
+    "question": "When does the City Council meet, and may I speak?",
+    "answer": "The Council meets on the second and fourth Tuesday of each month at 7:00 PM in the Council Chambers at City Hall. Every regular meeting has a public comment period.",
+    "link": {
+      "text": "See the calendar",
+      "url": "/calendar"
+    }
+  },
+  {
+    "id": "public-records",
+    "category": "Your government",
+    "question": "How do I get a copy of a city record?",
+    "answer": "Many records are already in the documents library. For anything else, send a public records request. The City responds within 10 business days.",
+    "link": {
+      "text": "Request public records",
+      "url": "/services/public-records"
+    }
+  },
+  {
+    "id": "city-jobs",
+    "category": "Your government",
+    "question": "How do I apply for a job with the city?",
+    "answer": "Open positions list their pay, requirements and closing date. Apply online before the closing date.",
+    "link": {
+      "text": "See open positions",
+      "url": "/jobs/"
+    }
+  }
+]

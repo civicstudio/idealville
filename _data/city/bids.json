@@ -1,0 +1,52 @@
+[
+  {
+    "id": "IV-RFP-2027-001",
+    "title": "Street tree inventory and care plan",
+    "type": "Request for proposals",
+    "department_id": "idealville-public-works",
+    "status": "open",
+    "posted": "2026-12-07",
+    "due": "2027-01-22",
+    "summary": "Count and assess every street tree, and write a ten-year plan for pruning, removal and planting.",
+    "contact_email": "purchasing@idealville.org",
+    "document_url": "/documents/rfp-2027-001-street-tree-inventory.txt"
+  },
+  {
+    "id": "IV-IFB-2027-002",
+    "title": "Water meter replacement, District 2",
+    "type": "Invitation for bids",
+    "department_id": "idealville-utilities",
+    "status": "open",
+    "posted": "2026-12-14",
+    "due": "2027-01-29",
+    "summary": "Supply and install 450 residential water meters that can be read remotely.",
+    "contact_email": "purchasing@idealville.org",
+    "document_url": null
+  },
+  {
+    "id": "IV-RFQ-2026-014",
+    "title": "On-call plan review services",
+    "type": "Request for qualifications",
+    "department_id": "idealville-community-development",
+    "status": "under review",
+    "posted": "2026-10-19",
+    "due": "2026-11-20",
+    "summary": "Building plan review during peak periods, for a two-year term.",
+    "contact_email": "purchasing@idealville.org",
+    "document_url": null
+  },
+  {
+    "id": "IV-IFB-2026-011",
+    "title": "Community Center roof replacement",
+    "type": "Invitation for bids",
+    "department_id": "idealville-parks-recreation",
+    "status": "awarded",
+    "posted": "2026-08-03",
+    "due": "2026-09-04",
+    "summary": "Remove and replace 18,000 square feet of roofing at the Idealville Community Center.",
+    "contact_email": "purchasing@idealville.org",
+    "document_url": null,
+    "awarded_on": "2026-09-22",
+    "awarded_amount": "$412,600"
+  }
+]
