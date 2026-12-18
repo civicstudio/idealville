@@ -9,8 +9,9 @@ Handoffs arrive in `.claude/inbox/`; drain them into this file, then move them t
 ## Now
 
 **Story 3: site-wide search**, the first of the pieces a city website bid is scored on.
-Stories 1 and 2 and the license are committed on local `main` (four commits on top of the template's `c09e4f0`), at Ryan's request on 2026-12-17.
-Nothing is pushed: `origin` is `git@github.com:civicstudio/idealville.git`, public and empty until the first push.
+Stories 1 and 2 and the license are committed on local `main` (five commits on top of the template's `c09e4f0`).
+**The first push is blocked.** https://github.com/civicstudio/idealville was created with SHA-256 object names, and this clone, like the template it comes from, uses SHA-1; `git push` answers "the receiving end does not support this repository's hash algorithm".
+Ryan chooses the way through; see story 5.
 
 ## The two rules every page carries
 
@@ -62,7 +63,7 @@ To look at the site, Ryan runs `bin/dev` (it serves on port 4000, so stop the ot
 
 ## Stories
 
-### 1. Every page says it is Idealville, and that Idealville is a sample city (done, committed locally)
+### 1. Every page says it is Idealville, and that Idealville is a sample city (done)
 
 **As a** visitor who lands on any page of idealville.org, **I want** to be told this is a sample city, **so that** I never mistake it for a real government.
 
@@ -76,7 +77,7 @@ To look at the site, Ryan runs `bin/dev` (it serves on port 4000, so stop the ot
 - [x] No Touchpoints form or story from Modular City's example city is linked; each service says "Our online feedback form is being set up." until Idealville has its own.
 - [x] The template's DID (`.well-known/did.json`), its seed files (`seed/`), `docs/` and this plan stay out of the build.
 - [x] The ledger example is Idealville's (record `IV-MTG-2025-0001`), regenerated, and still verifies.
-- [x] Committed locally as `e2299f2`.
+- [x] Committed as `e2299f2`.
 
 **Tests:** `spec/sample_city_spec.rb` (every built page carries the notice; the template's name appears only on `/components/`, `/stack-comparison/` and in credit lines; feeds and JSON parse), `spec/accessibility_spec.rb` (WCAG AAA, now including a news post), `spec/touchpoints_spec.rb`, `spec/touchpoints_links_spec.rb`, `spec/ledger_spec.rb`.
 
@@ -86,7 +87,7 @@ Notes:
 - The two news posts are the template's tutorials ("Getting Started With Your Own Website"). They carry the notice now; story 2 replaces them with city news.
 - `components/` and `stack-comparison/` name Modular City as the product, which is correct there.
 
-### 2. Idealville has its own city data, modelled on Vacaville (done, committed locally)
+### 2. Idealville has its own city data, modelled on Vacaville (done)
 
 **As a** communications manager weighing a city website, **I want** Idealville to read like a whole, believable city, **so that** I can picture my own city on it.
 
@@ -99,7 +100,7 @@ Notes:
 - [x] The calendar's twelve events fall in January to March 2027, each meeting on the weekday its schedule names.
 - [x] Three city news posts replace the template's two tutorials.
 - [x] `npm run test:data` rejects the example city's names, ids and codes, phone numbers outside the fictional range, and records that name a department not on file.
-- [x] `_data/city/` is tracked in this repository (the ignore rule is gone), so a deploy publishes Idealville's data. Committed locally as `a3be06d`; `git show a3be06d -- _data/city` is the story's data diff.
+- [x] `_data/city/` is tracked in this repository (the ignore rule is gone), so a deploy publishes Idealville's data. Committed as `a3be06d`; `git show a3be06d -- _data/city` is the story's data diff.
 
 **Tests:** `spec/city_data_spec.rb` (the validator accepts Idealville's data and rejects each kind of slip; the council and department counts), `spec/accessibility_spec.rb` (two new department pages, two new service pages and a news post at WCAG AAA), `scripts/validate_city_data.mjs`.
 
@@ -124,7 +125,7 @@ Worked in this order, each as its own story with a test when it starts:
 - [ ] Documents library (not built)
 - [ ] Bids and RFPs (not built)
 - [ ] Jobs (not built)
-- [x] A LICENSE file: MIT, 2026-12-17 (committed locally as `a144738`; live once it is pushed)
+- [x] A LICENSE file: MIT, 2026-12-17 (`a144738`; public once it is pushed)
 
 ### 4. A resident reaches each product from the city site (waits on the tenants)
 
@@ -143,7 +144,13 @@ Worked in this order, each as its own story with a test when it starts:
 
 - [x] Ryan created the public repository, 2026-12-17: https://github.com/civicstudio/idealville
 - [x] `github_repo` is set in `_config.yml`, `origin` is added, and the city data is committed.
-- [ ] 🖐 Ryan pushes when ready: `git -C ~/workspace/idealville push -u origin main`. The push starts the Pages workflow, and `CNAME` claims idealville.org, so DNS (infra) should be ready or follow soon after.
+- [ ] 🖐 Ryan chooses how to get past the hash mismatch (the push was refused on 2026-12-17):
+      **Recreate the repository with SHA-1** (recommended). This clone keeps its history and keeps merging changes from Modular City with `git fetch upstream`. Delete it at https://github.com/civicstudio/idealville/settings and create it again, choosing SHA-1 if the form offers the choice.
+      **Or convert this clone to SHA-256.** Every commit gets a new id, the ids quoted in this plan change, and changes from Modular City arrive as patches from then on, since a SHA-256 repository cannot fetch from a SHA-1 one.
+- [ ] Then push: `git -C ~/workspace/idealville push -u origin main`.
+- [ ] 🖐 Ryan sets up GitHub Pages with "GitHub Actions" as the source: https://github.com/civicstudio/idealville/settings/pages
+      The deploy workflow runs on every push to `main`; until Pages is on, its run fails at "Configure Pages". Re-run it afterwards: https://github.com/civicstudio/idealville/actions
+- [ ] infra adds the DNS record and certificate for idealville.org; `CNAME` already names it.
 - [ ] Check whether the deploy workflow needs `secrets.JEKYLL_PAT` at all, and drop it if not.
 - [ ] Tell civic-studio-org which repository serves the site; it sends infra the hostname handoff (DNS, certificate, uptime check).
 - [ ] The inboxes named on the site (`info@idealville.org` and the department addresses) do not exist; decide whether mail to them should reach Civic Studio or bounce.
@@ -156,7 +163,9 @@ It is independent of stories 1 to 5, and civic-studio-org's client page holds it
 
 ## For Ryan
 
-- [ ] Review the four local commits, then push: `git -C ~/workspace/idealville log --stat c09e4f0..main`
+- [ ] Choose how to get past the hash mismatch that blocked the first push: this file, story 5
+- [ ] Review today's commits: `git -C ~/workspace/idealville log --stat c09e4f0..main`
+- [ ] Set up GitHub Pages (source: GitHub Actions): https://github.com/civicstudio/idealville/settings/pages
 - [ ] Confirm the addresses (apex is the city site, products stay on their own domains) in `~/workspace/civic-studio-org/clients/idealville/README.md`, "Addresses"
 - [ ] Confirm the reading of "don't say Vacaville in the UI" for addresses: pages keep the fictional state "EX" and ZIP "00001", and only coordinates and map data come from the real place. A California address on the page would point at Vacaville without naming it.
 - [ ] Say which product pages Idealville keeps: `beta/`, `components/`, `stack-comparison/`, `login/`, `ledger/`, `design.html`. All are built today; the footer links Components and Sign in.
@@ -174,7 +183,7 @@ It is independent of stories 1 to 5, and civic-studio-org's client page holds it
 - [x] `.claude/inbox/` is git-ignored, so handoffs (which name internal paths and the DNS zone) stay out of the repository. The two one-off data scripts in its `attachments/` stay out with them.
 - [x] The same change went to Modular City: `~/workspace/modular-city/.claude/inbox/from-idealville-2026-12-17-mit-license.md`.
 - [ ] `/ledger/` calls Public Registry "the open-source record layer"; `jurisdictional/registry` is private and has no license. Reword the sentence, or open the registry (Ryan).
-- [ ] Read this plan once as a stranger would before the first public push: it names local paths and the "For Ryan" list, and holds no secrets.
+- [x] Checked before the first push, 2026-12-17: the commits hold no secrets, keys or private addresses. This plan names local paths and the "For Ryan" list in the open.
 
 The datasets the site publishes keep the CC0 1.0 dedication their catalog (`data.json`) already states.
 The other Civic Studio product repositories (Touchpoints, GovCenter, Public Registry, Jurisdictional) are private; this decision does not change them.
