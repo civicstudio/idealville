@@ -9,9 +9,8 @@ Handoffs arrive in `.claude/inbox/`; drain them into this file, then move them t
 ## Now
 
 **Story 3: site-wide search**, the first of the pieces a city website bid is scored on.
-Stories 1 and 2 and the license are committed on local `main` (five commits on top of the template's `c09e4f0`).
-**The first push is blocked.** https://github.com/civicstudio/idealville was created with SHA-256 object names, and this clone, like the template it comes from, uses SHA-1; `git push` answers "the receiving end does not support this repository's hash algorithm".
-Ryan chooses the way through; see story 5.
+Stories 1 and 2 and the license are on `main` at https://github.com/civicstudio/idealville, pushed on 2026-12-17.
+The site is not live yet: GitHub Pages needs setting up (Ryan), and idealville.org needs its DNS record (infra).
 
 ## The two rules every page carries
 
@@ -77,7 +76,7 @@ To look at the site, Ryan runs `bin/dev` (it serves on port 4000, so stop the ot
 - [x] No Touchpoints form or story from Modular City's example city is linked; each service says "Our online feedback form is being set up." until Idealville has its own.
 - [x] The template's DID (`.well-known/did.json`), its seed files (`seed/`), `docs/` and this plan stay out of the build.
 - [x] The ledger example is Idealville's (record `IV-MTG-2025-0001`), regenerated, and still verifies.
-- [x] Committed as `e2299f2`.
+- [x] Committed as `262793d`.
 
 **Tests:** `spec/sample_city_spec.rb` (every built page carries the notice; the template's name appears only on `/components/`, `/stack-comparison/` and in credit lines; feeds and JSON parse), `spec/accessibility_spec.rb` (WCAG AAA, now including a news post), `spec/touchpoints_spec.rb`, `spec/touchpoints_links_spec.rb`, `spec/ledger_spec.rb`.
 
@@ -100,7 +99,7 @@ Notes:
 - [x] The calendar's twelve events fall in January to March 2027, each meeting on the weekday its schedule names.
 - [x] Three city news posts replace the template's two tutorials.
 - [x] `npm run test:data` rejects the example city's names, ids and codes, phone numbers outside the fictional range, and records that name a department not on file.
-- [x] `_data/city/` is tracked in this repository (the ignore rule is gone), so a deploy publishes Idealville's data. Committed as `a3be06d`; `git show a3be06d -- _data/city` is the story's data diff.
+- [x] `_data/city/` is tracked in this repository (the ignore rule is gone), so a deploy publishes Idealville's data. Committed as `7a43e01`; `git show 7a43e01 -- _data/city` is the story's data diff.
 
 **Tests:** `spec/city_data_spec.rb` (the validator accepts Idealville's data and rejects each kind of slip; the council and department counts), `spec/accessibility_spec.rb` (two new department pages, two new service pages and a news post at WCAG AAA), `scripts/validate_city_data.mjs`.
 
@@ -125,7 +124,7 @@ Worked in this order, each as its own story with a test when it starts:
 - [ ] Documents library (not built)
 - [ ] Bids and RFPs (not built)
 - [ ] Jobs (not built)
-- [x] A LICENSE file: MIT, 2026-12-17 (`a144738`; public once it is pushed)
+- [x] A LICENSE file: MIT, 2026-12-17 (`ca52597`, public in the repository)
 
 ### 4. A resident reaches each product from the city site (waits on the tenants)
 
@@ -144,10 +143,7 @@ Worked in this order, each as its own story with a test when it starts:
 
 - [x] Ryan created the public repository, 2026-12-17: https://github.com/civicstudio/idealville
 - [x] `github_repo` is set in `_config.yml`, `origin` is added, and the city data is committed.
-- [ ] 🖐 Ryan chooses how to get past the hash mismatch (the push was refused on 2026-12-17):
-      **Recreate the repository with SHA-1** (recommended). This clone keeps its history and keeps merging changes from Modular City with `git fetch upstream`. Delete it at https://github.com/civicstudio/idealville/settings and create it again, choosing SHA-1 if the form offers the choice.
-      **Or convert this clone to SHA-256.** Every commit gets a new id, the ids quoted in this plan change, and changes from Modular City arrive as patches from then on, since a SHA-256 repository cannot fetch from a SHA-1 one.
-- [ ] Then push: `git -C ~/workspace/idealville push -u origin main`.
+- [x] Pushed to `origin/main`, 2026-12-17, after the clone was converted to SHA-256 (see Housekeeping).
 - [ ] 🖐 Ryan sets up GitHub Pages with "GitHub Actions" as the source: https://github.com/civicstudio/idealville/settings/pages
       The deploy workflow runs on every push to `main`; until Pages is on, its run fails at "Configure Pages". Re-run it afterwards: https://github.com/civicstudio/idealville/actions
 - [ ] infra adds the DNS record and certificate for idealville.org; `CNAME` already names it.
@@ -163,8 +159,7 @@ It is independent of stories 1 to 5, and civic-studio-org's client page holds it
 
 ## For Ryan
 
-- [ ] Choose how to get past the hash mismatch that blocked the first push: this file, story 5
-- [ ] Review today's commits: `git -C ~/workspace/idealville log --stat c09e4f0..main`
+- [ ] Review today's commits: https://github.com/civicstudio/idealville/commits/main
 - [ ] Set up GitHub Pages (source: GitHub Actions): https://github.com/civicstudio/idealville/settings/pages
 - [ ] Confirm the addresses (apex is the city site, products stay on their own domains) in `~/workspace/civic-studio-org/clients/idealville/README.md`, "Addresses"
 - [ ] Confirm the reading of "don't say Vacaville in the UI" for addresses: pages keep the fictional state "EX" and ZIP "00001", and only coordinates and map data come from the real place. A California address on the page would point at Vacaville without naming it.
@@ -206,7 +201,10 @@ They went to `~/workspace/modular-city/.claude/inbox/from-idealville-2026-12-17-
 
 ## Housekeeping
 
-- This clone has two remotes: `origin` (https://github.com/civicstudio/idealville) and `upstream`, the template (fetch only; its push URL reads `DISABLED`).
+- **This repository uses SHA-256 object names** (Ryan, 2026-12-17), as does `origin`, https://github.com/civicstudio/idealville.
+  It was converted from the SHA-1 clone of Modular City with `git fast-export | git fast-import`: all 82 commits keep their authors, dates, messages and contents, and every commit id is new. The template commit this site started from, `c09e4f0` in Modular City, is `0297e55` here. Signatures on 15 older commits could not carry over.
+- Git cannot fetch from a SHA-1 repository into a SHA-256 one, so there is no `upstream` remote. Changes from Modular City (`git@github.com:civicstudio/modular-city.git`) arrive as patches: `git -C ~/workspace/modular-city format-patch <range> --stdout | git -C ~/workspace/idealville am`. If Modular City converts the same way, the shared history should line up again; check before relying on it.
+- The SHA-1 repository from before the conversion is kept at `~/workspace/idealville-sha1-backup.git`. Remove it once the SHA-256 one has proved itself.
 - `package.json` and `README.md` are Idealville's; `bin/`, `scripts/` and the specs keep the template's internal names so upstream changes merge cleanly.
 - Capybara 3.40.0 sends a "*" origin that Chrome 158 rejects; `spec/spec_helper.rb` works around it. Remove the workaround once a Capybara release fixes it.
 - The registry dogfooding tasks (key ceremony, treasury, signed records) belong to modularcity.org and stay in `~/workspace/modular-city/PLAN.md`.
