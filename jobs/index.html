@@ -68,6 +68,8 @@ permalink: /jobs/
       {% endfor %}
     </ul>
 
+    {% assign hiring_service = site.data.services | where: "slug", "city-jobs" | first %}
+    {% if hiring_service %}
     <p class="mt-8 text-base text-gray-700">
       How hiring works, step by step:
       <a
@@ -75,5 +77,6 @@ permalink: /jobs/
         class="font-semibold text-primary-800 underline hover:text-primary-600"
       >Apply for a city job</a>.
     </p>
+    {% endif %}
   </div>
 </main>

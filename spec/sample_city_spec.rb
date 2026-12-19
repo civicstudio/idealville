@@ -14,7 +14,8 @@ RSpec.describe 'Sample city notice', type: :feature do
   NOTICE = "#{CITY} is a sample city, not a real government.".freeze
 
   # Pages about the product the site is built with, where its name belongs.
-  PRODUCT_PAGES = %w[components/index.html stack-comparison/index.html].freeze
+  PRODUCT_PAGES = %w[stack-comparison/index.html].freeze
+  CATALOG = 'https://modularcity.org/components/'.freeze
   # The name of the template this site was generated from, in its three spellings.
   TEMPLATE_NAME = /modular[\s-]?city/i
 
@@ -59,6 +60,15 @@ RSpec.describe 'Sample city notice', type: :feature do
       expect(page).to have_link(OPERATOR, href: SITE_CONFIG['sample_city']['operator_url'])
     end
     expect(page).to have_no_text('An official website of')
+  end
+
+  it 'keeps the component catalog on Modular City' do
+    expect(built('html').grep(%r{(^|/)components/})).to be_empty
+    local = built('html').select { |path| read(path).include?('href="/components/') }
+    expect(local).to be_empty, "Pages that still link to a local catalog: #{local.join(', ')}"
+
+    visit '/index.html'
+    expect(page).to have_link('Components', href: CATALOG)
   end
 
   it 'names the template only on product pages and in credit lines' do
@@ -128,7 +138,7 @@ RSpec.describe 'Sample city notice', type: :feature do
       expect(page).to have_link('(555) 555-0100', href: 'tel:+15555550100')
       expect(page).to have_link("info@#{URI(SITE_CONFIG['url']).host}")
     end
-    expect(find('footer [data-product-credit]')).to have_text("A sample city built with Modular City by #{OPERATOR}")
+    expect(find('footer p[data-product-credit]')).to have_text("A sample city built with Modular City by #{OPERATOR}")
   end
 
   it "links to the site's own source and its own data" do

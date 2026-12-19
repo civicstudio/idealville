@@ -159,7 +159,7 @@ if (civic && Array.isArray(civic.agencies)) {
 // A city generated from the template carries none of the example city's names, ids or codes.
 // Files about the product itself may name it.
 const exampleCityId = "modular-city";
-const productFiles = new Set(["stack_comparison.json", "ui_components.json"]);
+const productFiles = new Set(["stack_comparison.json"]);
 const exampleCityMarks = [/modular[ -]city/i, /modularcity\.org/i, /\bMC311-/, /\bMC-MTG-/];
 if (civic?.jurisdiction?.id && civic.jurisdiction.id !== exampleCityId) {
   for (const filename of cityDataFiles) {

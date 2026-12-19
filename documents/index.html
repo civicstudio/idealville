@@ -49,11 +49,14 @@ permalink: /documents/
     </ul>
 
     <p class="mt-8 text-base text-gray-700">
+      {% assign records_service = site.data.services | where: "slug", "public-records" | first %}
+      {% if records_service %}
       Looking for a record that is not here?
       <a
         href="/services/public-records"
         class="font-semibold text-primary-800 underline hover:text-primary-600"
       >Request public records</a>.
+      {% endif %}
       Agendas and minutes of boards and commissions are under <a
         href="/meetings/"
         class="font-semibold text-primary-800 underline hover:text-primary-600"

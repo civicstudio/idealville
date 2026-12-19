@@ -13,7 +13,6 @@ RSpec.describe 'WCAG AAA Accessibility', type: :feature do
     '/311/index.html',
     '/meetings/index.html',
     '/meetings/show/index.html',
-    '/components/index.html',
     '/login/index.html',
     '/stack-comparison/index.html',
     '/departments/parks-recreation.html',
